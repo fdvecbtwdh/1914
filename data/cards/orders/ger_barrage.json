@@ -1,0 +1,28 @@
+{
+  "id": "ger_barrage",
+  "name": "炮击",
+  "type": "order",
+  "nation": "german_empire",
+  "cost_g": 0,
+  "cost_k": 4,
+  "cost_oil": 0,
+  "rarity": "common",
+  "art": "",
+  "effect_text": "震慑敌方前线所有陆军。",
+  "flavor_text": "步兵.xlsx 导入",
+  "abilities": [],
+  "triggers": {
+    "on_play": {
+      "actions": [
+        {
+          "op": "suppress",
+          "target": "enemy_front_row",
+          "filter": {
+            "layer": "ground"
+          },
+          "count": 99
+        }
+      ]
+    }
+  }
+}

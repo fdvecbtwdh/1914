@@ -1,0 +1,19 @@
+{
+  "id": "fra_prewar_defense",
+  "name": "战前防御",
+  "type": "order",
+  "nation": "french_empire",
+  "cost_g": 0,
+  "cost_k": 1,
+  "cost_oil": 0,
+  "rarity": "gold",
+  "art": "",
+  "effect_text": "使第三条阵线所有空位置获得「压制」两回合。",
+  "flavor_text": "步兵.xlsx 导入",
+  "abilities": [],
+  "triggers": {
+    "on_play": {
+      "actions": []
+    }
+  }
+}

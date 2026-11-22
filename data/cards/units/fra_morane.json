@@ -1,0 +1,20 @@
+{
+  "id": "fra_morane",
+  "name": "莫拉纳战斗机",
+  "nation": "french_empire",
+  "type": "unit",
+  "unit_class": "fighter",
+  "cost_g": 60,
+  "cost_z": 2,
+  "cost_oil": 1,
+  "attack": 2,
+  "defense": 3,
+  "vision_range": "front_3x2",
+  "attack_range": "column_and_neighbors",
+  "abilities": [],
+  "rarity": "common",
+  "art": "",
+  "effect_text": "",
+  "flavor_text": "步兵.xlsx 导入",
+  "passives": []
+}

@@ -1,0 +1,22 @@
+{
+  "id": "ger_junkers_ji",
+  "name": "容克 J.I 攻击机",
+  "nation": "german_empire",
+  "type": "unit",
+  "unit_class": "bomber",
+  "cost_g": 140,
+  "cost_z": 5,
+  "cost_oil": 1,
+  "attack": 4,
+  "defense": 5,
+  "vision_range": "front_3x2",
+  "attack_range": "column_and_neighbors",
+  "abilities": [
+    "冲锋"
+  ],
+  "rarity": "common",
+  "art": "",
+  "effect_text": "冲锋。本单位攻击时无视重甲。",
+  "flavor_text": "步兵.xlsx 导入",
+  "passives": []
+}

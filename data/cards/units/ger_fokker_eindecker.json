@@ -1,0 +1,22 @@
+{
+  "id": "ger_fokker_eindecker",
+  "name": "福克单翼战斗机",
+  "nation": "german_empire",
+  "type": "unit",
+  "unit_class": "fighter",
+  "cost_g": 84,
+  "cost_z": 3,
+  "cost_oil": 1,
+  "attack": 3,
+  "defense": 3,
+  "vision_range": "front_3x2",
+  "attack_range": "column_and_neighbors",
+  "abilities": [
+    "冲锋"
+  ],
+  "rarity": "common",
+  "art": "",
+  "effect_text": "冲锋。",
+  "flavor_text": "步兵.xlsx 导入",
+  "passives": []
+}

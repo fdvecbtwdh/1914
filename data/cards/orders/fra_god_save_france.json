@@ -1,0 +1,28 @@
+{
+  "id": "fra_god_save_france",
+  "name": "天佑法兰西",
+  "type": "order",
+  "nation": "french_empire",
+  "cost_g": 0,
+  "cost_k": 4,
+  "cost_oil": 0,
+  "rarity": "silver",
+  "art": "",
+  "effect_text": "使友方前线工事+2耐久。",
+  "flavor_text": "步兵.xlsx 导入",
+  "abilities": [],
+  "triggers": {
+    "on_play": {
+      "actions": [
+        {
+          "op": "buff",
+          "scope": "friendly_field",
+          "filter": {
+            "unit_class": "fort"
+          },
+          "def": 2
+        }
+      ]
+    }
+  }
+}

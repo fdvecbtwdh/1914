@@ -1,0 +1,20 @@
+{
+  "id": "fra_pathfinder_scouts",
+  "name": "探路者侦察队",
+  "nation": "french_empire",
+  "type": "unit",
+  "unit_class": "infantry",
+  "cost_g": 92,
+  "cost_z": 4,
+  "cost_oil": 1,
+  "attack": 3,
+  "defense": 3,
+  "vision_range": "adjacent_4",
+  "attack_range": "adjacent_8",
+  "abilities": [],
+  "rarity": "silver",
+  "art": "",
+  "effect_text": "部署：使一个单位保持常亮。",
+  "flavor_text": "步兵.xlsx 导入",
+  "passives": []
+}

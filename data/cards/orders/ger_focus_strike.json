@@ -1,0 +1,31 @@
+{
+  "id": "ger_focus_strike",
+  "name": "重点出击",
+  "type": "order",
+  "nation": "german_empire",
+  "cost_g": 0,
+  "cost_k": 8,
+  "cost_oil": 0,
+  "rarity": "silver",
+  "art": "",
+  "effect_text": "本回合，所有友方空军具有+1攻击力且行动花费为0，获得敌方炮兵视野对其优先攻击。",
+  "flavor_text": "步兵.xlsx 导入",
+  "abilities": [],
+  "triggers": {
+    "on_play": {
+      "actions": [
+        {
+          "op": "buff",
+          "scope": "friendly_field",
+          "filter": {
+            "class_in": [
+              "fighter",
+              "bomber"
+            ]
+          },
+          "atk": 1
+        }
+      ]
+    }
+  }
+}

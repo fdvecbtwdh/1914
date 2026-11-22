@@ -1,0 +1,19 @@
+{
+  "id": "ger_moltke",
+  "name": "毛奇",
+  "type": "order",
+  "nation": "german_empire",
+  "cost_g": 0,
+  "cost_k": 2,
+  "cost_oil": 0,
+  "rarity": "gold",
+  "art": "",
+  "effect_text": "持续两回合，友方单位具有闪击且行动花费-1。",
+  "flavor_text": "步兵.xlsx 导入",
+  "abilities": [],
+  "triggers": {
+    "on_play": {
+      "actions": []
+    }
+  }
+}

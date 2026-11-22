@@ -1,0 +1,26 @@
+{
+  "id": "ger_race_to_sea",
+  "name": "奔向大海",
+  "type": "order",
+  "nation": "german_empire",
+  "cost_g": 0,
+  "cost_k": 3,
+  "cost_oil": 0,
+  "rarity": "silver",
+  "art": "",
+  "effect_text": "随机将两个德国一费步兵加入前线。",
+  "flavor_text": "步兵.xlsx 导入",
+  "abilities": [],
+  "triggers": {
+    "on_play": {
+      "actions": [
+        {
+          "op": "spawn",
+          "card_id": "infantry_01",
+          "count": 2,
+          "where": "rear_line"
+        }
+      ]
+    }
+  }
+}

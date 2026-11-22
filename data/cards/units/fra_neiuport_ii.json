@@ -1,0 +1,22 @@
+{
+  "id": "fra_neiuport_ii",
+  "name": "纽堡 II 型战斗机",
+  "nation": "french_empire",
+  "type": "unit",
+  "unit_class": "fighter",
+  "cost_g": 128,
+  "cost_z": 4,
+  "cost_oil": 1,
+  "attack": 3,
+  "defense": 5,
+  "vision_range": "front_3x2",
+  "attack_range": "column_and_neighbors",
+  "abilities": [
+    "冲锋"
+  ],
+  "rarity": "common",
+  "art": "",
+  "effect_text": "冲锋。",
+  "flavor_text": "步兵.xlsx 导入",
+  "passives": []
+}

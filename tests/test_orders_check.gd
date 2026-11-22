@@ -255,7 +255,6 @@ func _test_triggers() -> void:
 	eh.defense = 1
 	var st16 := GameLogic.start_turn(st)
 	var eh2: BattleState.UnitData = st16.board.get_unit(1, 1)
-	print("[DBG] T15 eh2=%s def=%s phase=%s" % [eh2, eh2.defense if eh2 != null else -1, st16.phase])
 	_check(eh2 != null and eh2.defense == 3, "T15 repair 2 restores (1+2=3, cap 4)")
 	# T16 random（杰弗里两分支都可能：跑 20 次攻击统计）
 	st = _fresh()
@@ -269,6 +268,9 @@ func _test_triggers() -> void:
 		var s2 := GameLogic.attack_unit(s, 0, 2, 2, 2, 3)
 		if s2 != null:
 			var z3: BattleState.UnitData = s2.board.get_unit(2, 2)
+			if z3 == null:
+				outcomes["self-destructed"] = outcomes.get("self-destructed", 0) + 1
+				continue
 			var key := "%d/%d" % [z3.attack - 4, z3.defense - 5]
 			outcomes[key] = outcomes.get(key, 0) + 1
 	_check(outcomes.size() >= 1, "T16 random effect produced outcomes: %s" % str(outcomes))
@@ -298,3 +300,170 @@ func _run_all() -> void:
 	seed(1914)
 	_test_orders()
 	_test_triggers()
+	_test_new_cards()
+
+
+## ── 2026-11 步兵.xlsx 导入：新卡与新原语（N1-N12）──
+
+const NEW_CARD_IDS := [
+	"ger_bomber_1", "ger_zeppelin_r_sk_iv", "ger_junkers_ji", "ger_fokker_dvii",
+	"ger_fokker_eindecker", "ger_fokker_dreidecker", "ger_ff_scout", "ger_flak",
+	"fra_american_field_service", "fra_reserve_infantry", "fra_pathfinder_scouts",
+	"fra_saint_chamond", "fra_neiuport_ii", "fra_morane", "fra_spad", "fra_voisin_iii",
+	"fra_breget_19", "fra_aa_gun", "neu_engineer_regiment", "neu_maintenance_company",
+	"ger_moltke", "ger_phosgene", "ger_race_to_sea", "ger_control_field",
+	"ger_coordinated_offensive", "ger_severe_wound", "ger_focus_strike",
+	"ger_gas_offensive", "ger_storm_raid", "ger_k_shell", "ger_barrage",
+	"ger_focus_air_war", "ger_bloody_april", "ger_long_range_support",
+	"fra_petain", "fra_tripwire_mine", "fra_sortie", "fra_intel_system",
+	"fra_rotate_combat", "fra_god_save_france", "fra_charge", "fra_colonial_empire",
+	"fra_m1913_scope", "fra_strategic_bombing", "fra_radical_attrition",
+	"fra_breakthrough_encircle", "fra_defense_in_depth", "fra_aa_network",
+	"fra_prewar_defense", "fra_rally", "fra_fog", "fra_war_propaganda",
+	"fra_solidify_line", "fra_concentrated_fire", "fra_conscription",
+	"neu_rail_transport", "neu_wartime_economy", "neu_unified_dispatch",
+]
+
+
+func _test_new_cards() -> void:
+	print("[new_cards]")
+	# N1 58 张新卡全部入库（卡组可直接引用）
+	var missing: Array = []
+	for id in NEW_CARD_IDS:
+		if CardDataLoader.cards.get(id) == null:
+			missing.append(id)
+	_check(missing.is_empty(), "N1 all %d imported cards loaded (missing: %s)" % [NEW_CARD_IDS.size(), str(missing)])
+
+	# N2 范围伤害（战略轰炸）：敌方前线陆军 -2，后方空军/后排不受影响
+	var st := _fresh()
+	var front1 := _place(st, 1, 3, 0, "infantry_01")
+	front1.defense = 2
+	front1.max_defense = 2
+	var front2 := _place(st, 1, 3, 1, "infantry_01")
+	front2.defense = 4
+	front2.max_defense = 4
+	var rear := _place(st, 1, 4, 0, "infantry_01")
+	var airu := _place(st, 1, 3, 2, "fighter_01", true)
+	st.players[0].hand.append("fra_strategic_bombing")
+	var st2 := GameLogic.play_order(st, 0, "fra_strategic_bombing")
+	_check(st2 != null and st2.board.get_unit(3, 0) == null, "N2 damage_area kills def-2 enemy front-row unit")
+	if st2 != null:
+		var f2: BattleState.UnitData = st2.board.get_unit(3, 1)
+		_check(f2 != null and f2.defense == 2 and f2.suppressed, "N2b damage_area 2 + suppress on surviving front-row unit")
+		_check(st2.board.get_unit(4, 0) != null and not st2.board.get_unit(4, 0).suppressed, "N2c rear row untouched")
+		_check(st2.board.get_unit(3, 2, "air") != null, "N2d air layer untouched by ground-only area damage")
+
+	# N3 范围压制（毒气攻势）：敌方前线陆军全压制，后排/空军不压制
+	st = _fresh()
+	_place(st, 1, 3, 0, "infantry_01")
+	_place(st, 1, 3, 1, "infantry_01")
+	var rear3 := _place(st, 1, 4, 0, "infantry_01")
+	var air3 := _place(st, 1, 3, 2, "fighter_01", true)
+	st.players[0].hand.append("ger_gas_offensive")
+	var st3 := GameLogic.play_order(st, 0, "ger_gas_offensive")
+	_check(st3 != null and st3.board.get_unit(3, 0).suppressed and st3.board.get_unit(3, 1).suppressed, "N3 suppress enemy_front_row hits all front-row ground units")
+	if st3 != null:
+		_check(not st3.board.get_unit(4, 0).suppressed and not st3.board.get_unit(3, 2, "air").suppressed, "N3b rear row and air layer not suppressed")
+
+	# N4 战线占领度（光气袭击）：敌方前线 row3 向施放方推进 25
+	st = _fresh()
+	_place(st, 1, 3, 0, "infantry_01")
+	st.players[0].hand.append("ger_phosgene")
+	var st4 := GameLogic.play_order(st, 0, "ger_phosgene")
+	_check(st4 != null and int(st4.front_control[3]) == 25, "N4 front_control pushed +25 for enemy front row (got %s)" % (str(st4.front_control[3]) if st4 != null else "null"))
+
+	# N5 授予词条（防空网络）：友方步兵获得防空，坦克不获得
+	st = _fresh()
+	var inf5 := _place(st, 0, 1, 0, "infantry_01")
+	var tank5 := _place(st, 0, 1, 1, "tank_01")
+	st.players[0].hand.append("fra_aa_network")
+	var st5 := GameLogic.play_order(st, 0, "fra_aa_network")
+	_check(st5 != null and st5.board.get_unit(1, 0).abilities.has("防空") and not st5.board.get_unit(1, 1).abilities.has("防空"), "N5 grant_ability 防空 to friendly infantry only")
+
+	# N6 授予词条限量（稳固阵线）：2 个单位获得守护
+	st = _fresh()
+	_place(st, 0, 0, 0, "infantry_01")
+	_place(st, 0, 0, 1, "infantry_01")
+	_place(st, 0, 1, 0, "infantry_01")
+	st.players[0].hand.append("fra_solidify_line")
+	var st6 := GameLogic.play_order(st, 0, "fra_solidify_line")
+	var guarded := 0
+	for c in range(st6.board.cols):
+		var u6: BattleState.UnitData = st6.board.get_unit(0, c)
+		if u6 != null and u6.abilities.has("守护"):
+			guarded += 1
+	var u6b: BattleState.UnitData = st6.board.get_unit(1, 0)
+	if u6b != null and u6b.abilities.has("守护"):
+		guarded += 1
+	_check(guarded == 2, "N6 grant_ability count=2 grants exactly 2 守护 (got %d)" % guarded)
+
+	# N7 指挥点槽（统一调度）：K 上限 +1
+	var st7base := _fresh()
+	st7base.turn = 10
+	var st7base2 := GameLogic.start_turn(st7base)
+	var k_base: int = int(st7base2.players[0].resources["K"])
+	st = _fresh()
+	st.players[0].hand.append("neu_unified_dispatch")
+	var st7 := GameLogic.play_order(st, 0, "neu_unified_dispatch")
+	_check(st7 != null and st7.players[0].k_bonus == 1, "N7 unified dispatch sets k_bonus = 1")
+	var st7b := _fresh()
+	st7b.players[0].k_bonus = 1
+	st7b.turn = 10
+	var st7c := GameLogic.start_turn(st7b)
+	var k_boost: int = int(st7c.players[0].resources["K"])
+	_check(k_boost == k_base + 1, "N7b K cap raised by 1 (%d -> %d)" % [k_base, k_boost])
+
+	# N8 on_turn_end 触发（轰炸机1）：回合结束对敌方单位造成 1 点伤害
+	st = _fresh()
+	_place(st, 0, 0, 0, "ger_bomber_1", true)
+	var victim := _place(st, 1, 3, 0, "infantry_01")
+	victim.defense = 1
+	victim.max_defense = 1
+	st.players[0].hand.clear()
+	var st8 := GameLogic.end_turn(st)
+	_check(st8 != null and st8.board.get_unit(3, 0) == null, "N8 on_turn_end trigger kills the def-1 enemy unit")
+
+	# N9 随机修复（美国战地服务团）：友方回合开始修复受伤单位
+	st = _fresh()
+	_place(st, 0, 0, 0, "fra_american_field_service")
+	var wounded := _place(st, 0, 1, 0, "infantry_01")
+	wounded.defense = 1
+	wounded.max_defense = 3
+	st.active_player_index = 0
+	st.players[0].hand.clear()
+	var st9 := GameLogic.start_turn(st)
+	var w9: BattleState.UnitData = st9.board.get_unit(1, 0)
+	_check(w9 != null and w9.defense == 2, "N9 repair_random heals wounded friendly unit (1 -> 2)")
+
+	# N10 资源 + 生成（聚焦空战）：花 7 战争点，生成 2 架福克单翼
+	st = _fresh()
+	st.players[0].hand.append("ger_focus_air_war")
+	var st10 := GameLogic.play_order(st, 0, "ger_focus_air_war")
+	var spawned := 0
+	if st10 != null:
+		for c in range(st10.board.cols):
+			var su: BattleState.UnitData = st10.board.get_unit(0, c, "air")
+			if su != null and su.card_id == "ger_fokker_eindecker":
+				spawned += 1
+	_check(st10 != null and spawned == 2, "N10 focus air war spawns 2 fighters (got %d)" % spawned)
+	_check(st10 != null and int(st10.players[0].resources["Z"]) == 2, "N10b focus air war spends 7 Z (9 -> 2)")
+
+	# N11 部署压制（圣沙蒙）：压制一个敌方前线陆军
+	st = _fresh()
+	_place(st, 1, 3, 0, "infantry_01")
+	st.players[0].hand.append("fra_saint_chamond")
+	_place(st, 0, 1, 4, "infantry_01")   # 前线已有友军，坦克才可部署到前线行
+	var st11 := GameLogic.deploy_unit(st, 0, "fra_saint_chamond", 1, 0)
+	var sup11: BattleState.UnitData = st11.board.get_unit(3, 0) if st11 != null else null
+	_check(sup11 != null and sup11.suppressed, "N11 Saint-Chamond on_deploy suppresses enemy front-row unit")
+
+	# N12 空域压制（出动）：敌方空军被压制，陆军不受影响
+	st = _fresh()
+	_place(st, 1, 3, 0, "fighter_01", true)
+	_place(st, 1, 3, 1, "infantry_01")
+	st.players[0].hand.append("fra_sortie")
+	var st12 := GameLogic.play_order(st, 0, "fra_sortie")
+	var air12: BattleState.UnitData = st12.board.get_unit(3, 0, "air") if st12 != null else null
+	var gnd12: BattleState.UnitData = st12.board.get_unit(3, 1) if st12 != null else null
+	_check(air12 != null and air12.suppressed, "N12 sortie suppresses enemy air")
+	_check(gnd12 != null and not gnd12.suppressed, "N12b sortie leaves enemy ground untouched")

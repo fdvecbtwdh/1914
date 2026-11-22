@@ -1,0 +1,20 @@
+{
+  "id": "neu_engineer_regiment",
+  "name": "工兵团",
+  "nation": "neutral",
+  "type": "unit",
+  "unit_class": "infantry",
+  "cost_g": 60,
+  "cost_z": 3,
+  "cost_oil": 1,
+  "attack": 3,
+  "defense": 4,
+  "vision_range": "adjacent_4",
+  "attack_range": "adjacent_8",
+  "abilities": [],
+  "rarity": "common",
+  "art": "",
+  "effect_text": "爆破1。",
+  "flavor_text": "步兵.xlsx 导入",
+  "passives": []
+}

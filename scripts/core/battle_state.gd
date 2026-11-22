@@ -47,6 +47,8 @@ class PlayerData:
 	@export var discard: Array[String] = []
 	@export var hand_limit: int = 7
 	@export var starter_card_id: String = ""
+	## 2026-11：指挥点槽加成（「统一调度」等指令永久 +N）
+	@export var k_bonus: int = 0
 
 	## Phase 3 新增：记录每张手牌的购买回合（用于响应词条判定）
 	@export var hand_card_purchase_turn: Dictionary = {}  # {card_id: turn_number}

@@ -1,0 +1,19 @@
+{
+  "id": "fra_petain",
+  "name": "贝当",
+  "type": "order",
+  "nation": "french_empire",
+  "cost_g": 0,
+  "cost_k": 8,
+  "cost_oil": 0,
+  "rarity": "gold",
+  "art": "",
+  "effect_text": "所有友方单位无法移动或攻击，三回合后移除该效果，使所有友方单位获得+3+3，每有一个友方单位获得50经济。",
+  "flavor_text": "步兵.xlsx 导入",
+  "abilities": [],
+  "triggers": {
+    "on_play": {
+      "actions": []
+    }
+  }
+}

@@ -170,6 +170,8 @@ func _test_move_unit() -> void:
 	st = GameLogic.purchase_card(st, 0, pid)
 	st.players[0].hand_card_purchase_turn[pid] = st.turn - 1
 	st = GameLogic.deploy_unit(st, 0, pid, 0, 0)
+	# 部署回合不可移动（deployed_this_turn）——本用例验证的是移动规则本身，故模拟"已过一个回合"
+	st.board.get_unit(0, 0).deployed_this_turn = false
 	st.players[0].resources["Z"] = 1
 	# 前进一格
 	var st2 := GameLogic.move_unit(st, 0, 0, 0, 1, 0)
@@ -177,11 +179,12 @@ func _test_move_unit() -> void:
 	_check(u != null and st2.board.get_unit(0, 0) == null, "unit moved to (1,0)")
 	_check(u != null and u.has_acted, "unit marked has_acted")
 	_check(st2.players[0].resources["Z"] == 0, "Z deducted by 1")
-	# 后退一格（P1 禁止 to_row < from_row）— no-op（用未行动的单位单独验证方向规则）
+	# 后退一格（1.3）：直退合法（消耗全部行动、标记 retreated）；退到后排行外才被拒绝
 	st2.players[0].resources["Z"] = 5
 	_place_unit(st2, 0, 1, 1, 2, 3)
 	var st3 := GameLogic.move_unit(st2, 0, 1, 1, 0, 1)
-	_check(st3 == null, "P1 cannot move backward (null)")
+	var ret3: BattleState.UnitData = st3.board.get_unit(0, 1) if st3 != null else null
+	_check(ret3 != null and ret3.retreated, "straight retreat is legal (1.3)")
 	# 越界保护
 	var st4 := GameLogic.move_unit(st2, 0, 1, 1, 99, 0)
 	_check(st4 == null, "out-of-bounds move rejected (null)")

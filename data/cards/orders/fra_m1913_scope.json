@@ -1,0 +1,19 @@
+{
+  "id": "fra_m1913_scope",
+  "name": "M1913 望眼镜瞄具（美）",
+  "type": "order",
+  "nation": "french_empire",
+  "cost_g": 0,
+  "cost_k": 2,
+  "cost_oil": 0,
+  "rarity": "common",
+  "art": "",
+  "effect_text": "使一个步兵获得+2防空。",
+  "flavor_text": "步兵.xlsx 导入",
+  "abilities": [],
+  "triggers": {
+    "on_play": {
+      "actions": []
+    }
+  }
+}

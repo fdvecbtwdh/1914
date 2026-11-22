@@ -1,0 +1,28 @@
+{
+  "id": "ger_gas_offensive",
+  "name": "毒气攻势",
+  "type": "order",
+  "nation": "german_empire",
+  "cost_g": 0,
+  "cost_k": 3,
+  "cost_oil": 0,
+  "rarity": "common",
+  "art": "",
+  "effect_text": "压制敌方前线所有陆军。",
+  "flavor_text": "步兵.xlsx 导入",
+  "abilities": [],
+  "triggers": {
+    "on_play": {
+      "actions": [
+        {
+          "op": "suppress",
+          "target": "enemy_front_row",
+          "filter": {
+            "layer": "ground"
+          },
+          "count": 99
+        }
+      ]
+    }
+  }
+}

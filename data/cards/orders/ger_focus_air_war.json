@@ -1,0 +1,32 @@
+{
+  "id": "ger_focus_air_war",
+  "name": "聚焦空战",
+  "type": "order",
+  "nation": "german_empire",
+  "cost_g": 0,
+  "cost_k": 6,
+  "cost_oil": 0,
+  "rarity": "silver",
+  "art": "",
+  "effect_text": "花费7个战争点，开发两张德国空军将其加入战场且具有闪击。",
+  "flavor_text": "步兵.xlsx 导入",
+  "abilities": [],
+  "triggers": {
+    "on_play": {
+      "actions": [
+        {
+          "op": "resource",
+          "who": "self",
+          "kind": "Z",
+          "amount": -7
+        },
+        {
+          "op": "spawn",
+          "card_id": "ger_fokker_eindecker",
+          "count": 2,
+          "where": "rear_line"
+        }
+      ]
+    }
+  }
+}

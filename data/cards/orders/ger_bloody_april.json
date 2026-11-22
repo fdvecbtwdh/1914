@@ -1,0 +1,19 @@
+{
+  "id": "ger_bloody_april",
+  "name": "血腥四月",
+  "type": "order",
+  "nation": "german_empire",
+  "cost_g": 0,
+  "cost_k": 4,
+  "cost_oil": 0,
+  "rarity": "silver",
+  "art": "",
+  "effect_text": "若友方空军数不小于3，开发一张德国空军并将其加入战场。",
+  "flavor_text": "步兵.xlsx 导入",
+  "abilities": [],
+  "triggers": {
+    "on_play": {
+      "actions": []
+    }
+  }
+}

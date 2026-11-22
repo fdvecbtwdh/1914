@@ -1,0 +1,20 @@
+{
+  "id": "fra_reserve_infantry",
+  "name": "法军预备步兵",
+  "nation": "french_empire",
+  "type": "unit",
+  "unit_class": "infantry",
+  "cost_g": 220,
+  "cost_z": 5,
+  "cost_oil": 1,
+  "attack": 4,
+  "defense": 6,
+  "vision_range": "adjacent_4",
+  "attack_range": "adjacent_8",
+  "abilities": [],
+  "rarity": "common",
+  "art": "",
+  "effect_text": "部署：与一个友方单位交换位置，每前进一条阵线+1攻击力。",
+  "flavor_text": "原表该行未填名称与稀有度，按数值入库。",
+  "passives": []
+}

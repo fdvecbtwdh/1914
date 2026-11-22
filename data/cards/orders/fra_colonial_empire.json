@@ -1,0 +1,26 @@
+{
+  "id": "fra_colonial_empire",
+  "name": "殖民帝国",
+  "type": "order",
+  "nation": "french_empire",
+  "cost_g": 0,
+  "cost_k": 4,
+  "cost_oil": 0,
+  "rarity": "silver",
+  "art": "",
+  "effect_text": "随机将两个法国外籍步兵加入支援阵线和前线。",
+  "flavor_text": "步兵.xlsx 导入",
+  "abilities": [],
+  "triggers": {
+    "on_play": {
+      "actions": [
+        {
+          "op": "spawn",
+          "card_id": "infantry_01",
+          "count": 2,
+          "where": "rear_line"
+        }
+      ]
+    }
+  }
+}

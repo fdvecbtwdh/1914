@@ -1,0 +1,22 @@
+{
+  "id": "ger_fokker_dvii",
+  "name": "福克 D.VII 战斗机",
+  "nation": "german_empire",
+  "type": "unit",
+  "unit_class": "fighter",
+  "cost_g": 420,
+  "cost_z": 7,
+  "cost_oil": 2,
+  "attack": 6,
+  "defense": 7,
+  "vision_range": "front_3x2",
+  "attack_range": "column_and_neighbors",
+  "abilities": [
+    "冲锋"
+  ],
+  "rarity": "gold",
+  "art": "",
+  "effect_text": "冲锋，奋战。",
+  "flavor_text": "步兵.xlsx 导入",
+  "passives": []
+}

@@ -1,0 +1,23 @@
+{
+  "id": "ger_flak",
+  "name": "FLAK 高射炮",
+  "nation": "german_empire",
+  "type": "unit",
+  "unit_class": "artillery",
+  "cost_g": 80,
+  "cost_z": 3,
+  "cost_oil": 2,
+  "attack": 2,
+  "defense": 3,
+  "vision_range": "adjacent_4",
+  "attack_range": "global",
+  "abilities": [
+    "防空2",
+    "防空"
+  ],
+  "rarity": "common",
+  "art": "",
+  "effect_text": "防空2。",
+  "flavor_text": "步兵.xlsx 导入",
+  "passives": []
+}

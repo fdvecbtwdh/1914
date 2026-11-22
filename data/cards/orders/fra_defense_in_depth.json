@@ -1,0 +1,23 @@
+{
+  "id": "fra_defense_in_depth",
+  "name": "纵深防御",
+  "type": "order",
+  "nation": "french_empire",
+  "cost_g": 0,
+  "cost_k": 1,
+  "cost_oil": 0,
+  "rarity": "silver",
+  "art": "",
+  "effect_text": "使一个敌方单位撤退，随机使一个友方单位获得+1防御。",
+  "flavor_text": "步兵.xlsx 导入",
+  "abilities": [],
+  "triggers": {
+    "on_play": {
+      "actions": [
+        {
+          "op": "retreat_random"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "fra_american_field_service",
+  "name": "美国战地服务团",
+  "nation": "french_empire",
+  "type": "unit",
+  "unit_class": "infantry",
+  "cost_g": 72,
+  "cost_z": 4,
+  "cost_oil": 2,
+  "attack": 0,
+  "defense": 5,
+  "vision_range": "adjacent_4",
+  "attack_range": "adjacent_8",
+  "abilities": [],
+  "rarity": "common",
+  "art": "",
+  "effect_text": "友方回合开始时，随机修复一个单位。",
+  "flavor_text": "步兵.xlsx 导入",
+  "passives": [],
+  "triggers": {
+    "on_turn_start": {
+      "actions": [
+        {
+          "op": "repair_random",
+          "target": "friendly_field",
+          "amount": 1
+        }
+      ]
+    }
+  }
+}

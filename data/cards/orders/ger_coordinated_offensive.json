@@ -1,0 +1,19 @@
+{
+  "id": "ger_coordinated_offensive",
+  "name": "协同攻势",
+  "type": "order",
+  "nation": "german_empire",
+  "cost_g": 0,
+  "cost_k": 5,
+  "cost_oil": 0,
+  "rarity": "silver",
+  "art": "",
+  "effect_text": "对一个单位造成友方单位数的伤害。",
+  "flavor_text": "步兵.xlsx 导入",
+  "abilities": [],
+  "triggers": {
+    "on_play": {
+      "actions": []
+    }
+  }
+}

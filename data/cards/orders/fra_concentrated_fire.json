@@ -1,0 +1,19 @@
+{
+  "id": "fra_concentrated_fire",
+  "name": "集中火力",
+  "type": "order",
+  "nation": "french_empire",
+  "cost_g": 0,
+  "cost_k": 4,
+  "cost_oil": 0,
+  "rarity": "gold",
+  "art": "",
+  "effect_text": "本回合，每有一个炮兵攻击，使下一个攻击的火炮伤害+1。",
+  "flavor_text": "步兵.xlsx 导入",
+  "abilities": [],
+  "triggers": {
+    "on_play": {
+      "actions": []
+    }
+  }
+}

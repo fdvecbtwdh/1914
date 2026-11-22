@@ -1,0 +1,19 @@
+{
+  "id": "neu_wartime_economy",
+  "name": "战时经济",
+  "type": "order",
+  "nation": "neutral",
+  "cost_g": 0,
+  "cost_k": 3,
+  "cost_oil": 0,
+  "rarity": "gold",
+  "art": "",
+  "effect_text": "每回合，友方额外获得50经济点。",
+  "flavor_text": "步兵.xlsx 导入",
+  "abilities": [],
+  "triggers": {
+    "on_play": {
+      "actions": []
+    }
+  }
+}

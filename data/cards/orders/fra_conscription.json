@@ -1,0 +1,19 @@
+{
+  "id": "fra_conscription",
+  "name": "义务征兵制",
+  "type": "order",
+  "nation": "french_empire",
+  "cost_g": 0,
+  "cost_k": 5,
+  "cost_oil": 0,
+  "rarity": "gold",
+  "art": "",
+  "effect_text": "使征兵处内所有单位获得+1征募次数，经济点花费+4。",
+  "flavor_text": "步兵.xlsx 导入",
+  "abilities": [],
+  "triggers": {
+    "on_play": {
+      "actions": []
+    }
+  }
+}

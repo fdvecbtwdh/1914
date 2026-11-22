@@ -1,0 +1,28 @@
+{
+  "id": "fra_aa_network",
+  "name": "防空网络",
+  "type": "order",
+  "nation": "french_empire",
+  "cost_g": 0,
+  "cost_k": 4,
+  "cost_oil": 0,
+  "rarity": "gold",
+  "art": "",
+  "effect_text": "使所有友方步兵获得「防空1」。",
+  "flavor_text": "步兵.xlsx 导入",
+  "abilities": [],
+  "triggers": {
+    "on_play": {
+      "actions": [
+        {
+          "op": "grant_ability",
+          "target": "friendly_field",
+          "filter": {
+            "unit_class": "infantry"
+          },
+          "ability": "防空"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "ger_zeppelin_r_sk_iv",
+  "name": "齐柏林-斯肯 RIV 重轰",
+  "nation": "german_empire",
+  "type": "unit",
+  "unit_class": "bomber",
+  "cost_g": 600,
+  "cost_z": 12,
+  "cost_oil": 4,
+  "attack": 7,
+  "defense": 5,
+  "vision_range": "front_3x2",
+  "attack_range": "column_and_neighbors",
+  "abilities": [
+    "冲锋",
+    "坚守"
+  ],
+  "rarity": "gold",
+  "art": "",
+  "effect_text": "冲锋，坚守1。本单位攻击后随即消灭一个敌方单位。",
+  "flavor_text": "步兵.xlsx 导入",
+  "passives": [],
+  "triggers": {
+    "on_damage_dealt": {
+      "actions": [
+        {
+          "op": "destroy_random"
+        }
+      ]
+    }
+  }
+}

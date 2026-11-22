@@ -1,0 +1,20 @@
+{
+  "id": "fra_voisin_iii",
+  "name": "Voisin III 型侦察机",
+  "nation": "french_empire",
+  "type": "unit",
+  "unit_class": "fighter",
+  "cost_g": 76,
+  "cost_z": 2,
+  "cost_oil": 1,
+  "attack": 2,
+  "defense": 2,
+  "vision_range": "front_3x2",
+  "attack_range": "column_and_neighbors",
+  "abilities": [],
+  "rarity": "silver",
+  "art": "",
+  "effect_text": "本单位攻击时，揭示其前方的战争迷雾，持续两回合。",
+  "flavor_text": "步兵.xlsx 导入",
+  "passives": []
+}

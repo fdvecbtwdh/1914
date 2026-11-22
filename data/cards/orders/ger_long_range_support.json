@@ -1,0 +1,19 @@
+{
+  "id": "ger_long_range_support",
+  "name": "长距火炮支援",
+  "type": "order",
+  "nation": "german_empire",
+  "cost_g": 0,
+  "cost_k": 2,
+  "cost_oil": 0,
+  "rarity": "silver",
+  "art": "",
+  "effect_text": "指向一条敌方阵线，下个回合开始时对其工事造成一点伤害，重复三回合。",
+  "flavor_text": "步兵.xlsx 导入",
+  "abilities": [],
+  "triggers": {
+    "on_play": {
+      "actions": []
+    }
+  }
+}

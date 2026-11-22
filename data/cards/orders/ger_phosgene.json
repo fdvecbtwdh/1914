@@ -1,0 +1,33 @@
+{
+  "id": "ger_phosgene",
+  "name": "光气袭击",
+  "type": "order",
+  "nation": "german_empire",
+  "cost_g": 0,
+  "cost_k": 4,
+  "cost_oil": 0,
+  "rarity": "silver",
+  "art": "",
+  "effect_text": "对敌方前线所有单位造成一点伤害，并使该阵线占领度下降25。",
+  "flavor_text": "步兵.xlsx 导入",
+  "abilities": [],
+  "triggers": {
+    "on_play": {
+      "actions": [
+        {
+          "op": "damage_area",
+          "target": "enemy_front_row",
+          "filter": {
+            "layer": "ground"
+          },
+          "amount": 1
+        },
+        {
+          "op": "front_control",
+          "target": "enemy_front_row",
+          "amount": 25
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "fra_strategic_bombing",
+  "name": "战略轰炸",
+  "type": "order",
+  "nation": "french_empire",
+  "cost_g": 0,
+  "cost_k": 4,
+  "cost_oil": 0,
+  "rarity": "silver",
+  "art": "",
+  "effect_text": "对敌方前线陆军造成2点伤害并压制。",
+  "flavor_text": "步兵.xlsx 导入",
+  "abilities": [],
+  "triggers": {
+    "on_play": {
+      "actions": [
+        {
+          "op": "damage_area",
+          "target": "enemy_front_row",
+          "filter": {
+            "layer": "ground"
+          },
+          "amount": 2
+        },
+        {
+          "op": "suppress",
+          "target": "enemy_front_row",
+          "filter": {
+            "layer": "ground"
+          },
+          "count": 99
+        }
+      ]
+    }
+  }
+}

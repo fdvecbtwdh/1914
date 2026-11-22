@@ -1,0 +1,25 @@
+{
+  "id": "fra_war_propaganda",
+  "name": "战争宣传",
+  "type": "order",
+  "nation": "french_empire",
+  "cost_g": 0,
+  "cost_k": 2,
+  "cost_oil": 0,
+  "rarity": "common",
+  "art": "",
+  "effect_text": "获得100经济点，每使用过一次，获得减半。",
+  "flavor_text": "步兵.xlsx 导入",
+  "abilities": [],
+  "triggers": {
+    "on_play": {
+      "actions": [
+        {
+          "op": "economy",
+          "who": "self",
+          "amount": 100
+        }
+      ]
+    }
+  }
+}

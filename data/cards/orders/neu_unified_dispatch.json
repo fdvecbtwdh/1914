@@ -1,0 +1,26 @@
+{
+  "id": "neu_unified_dispatch",
+  "name": "统一调度",
+  "type": "order",
+  "nation": "neutral",
+  "cost_g": 0,
+  "cost_k": 3,
+  "cost_oil": 0,
+  "rarity": "gold",
+  "art": "",
+  "effect_text": "友方额外获得一个指挥点槽，指挥点槽上限+1。",
+  "flavor_text": "步兵.xlsx 导入",
+  "abilities": [],
+  "triggers": {
+    "on_play": {
+      "actions": [
+        {
+          "op": "resource",
+          "who": "self",
+          "kind": "K_SLOT",
+          "amount": 1
+        }
+      ]
+    }
+  }
+}

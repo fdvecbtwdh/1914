@@ -1,0 +1,20 @@
+{
+  "id": "neu_maintenance_company",
+  "name": "维修连",
+  "nation": "neutral",
+  "type": "unit",
+  "unit_class": "infantry",
+  "cost_g": 100,
+  "cost_z": 3,
+  "cost_oil": 1,
+  "attack": 1,
+  "defense": 4,
+  "vision_range": "adjacent_4",
+  "attack_range": "adjacent_8",
+  "abilities": [],
+  "rarity": "gold",
+  "art": "",
+  "effect_text": "友方回合开始时，修复本单位所在战线的工事。",
+  "flavor_text": "步兵.xlsx 导入",
+  "passives": []
+}

@@ -1,0 +1,23 @@
+{
+  "id": "fra_aa_gun",
+  "name": "防空炮",
+  "nation": "french_empire",
+  "type": "unit",
+  "unit_class": "artillery",
+  "cost_g": 120,
+  "cost_z": 4,
+  "cost_oil": 1,
+  "attack": 2,
+  "defense": 2,
+  "vision_range": "adjacent_4",
+  "attack_range": "global",
+  "abilities": [
+    "防空2",
+    "防空"
+  ],
+  "rarity": "common",
+  "art": "",
+  "effect_text": "防空2，本单位相邻单位具有防空1。",
+  "flavor_text": "步兵.xlsx 导入",
+  "passives": []
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ger_severe_wound",
+  "name": "重伤",
+  "type": "order",
+  "nation": "german_empire",
+  "cost_g": 0,
+  "cost_k": 2,
+  "cost_oil": 0,
+  "rarity": "common",
+  "art": "",
+  "effect_text": "使一个单位获得「无法移动或攻击」持续两回合。",
+  "flavor_text": "步兵.xlsx 导入",
+  "abilities": [],
+  "triggers": {
+    "on_play": {
+      "actions": []
+    }
+  }
+}

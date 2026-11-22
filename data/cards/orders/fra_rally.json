@@ -1,0 +1,19 @@
+{
+  "id": "fra_rally",
+  "name": "重振旗鼓",
+  "type": "order",
+  "nation": "french_empire",
+  "cost_g": 0,
+  "cost_k": 5,
+  "cost_oil": 0,
+  "rarity": "gold",
+  "art": "",
+  "effect_text": "前两回合中，友方每有一个单位加入战场，获得40经济点。",
+  "flavor_text": "步兵.xlsx 导入",
+  "abilities": [],
+  "triggers": {
+    "on_play": {
+      "actions": []
+    }
+  }
+}

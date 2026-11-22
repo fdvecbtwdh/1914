@@ -1,0 +1,19 @@
+{
+  "id": "fra_tripwire_mine",
+  "name": "拌线地雷",
+  "type": "order",
+  "nation": "french_empire",
+  "cost_g": 0,
+  "cost_k": 5,
+  "cost_oil": 0,
+  "rarity": "silver",
+  "art": "",
+  "effect_text": "指向一条有己方单位的阵线，该阵线所有位置获得「敌方首次进入该位置时对其造成4点伤害」。",
+  "flavor_text": "步兵.xlsx 导入",
+  "abilities": [],
+  "triggers": {
+    "on_play": {
+      "actions": []
+    }
+  }
+}

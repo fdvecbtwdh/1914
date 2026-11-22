@@ -1,0 +1,34 @@
+{
+  "id": "fra_saint_chamond",
+  "name": "圣沙蒙",
+  "nation": "french_empire",
+  "type": "unit",
+  "unit_class": "tank",
+  "cost_g": 300,
+  "cost_z": 6,
+  "cost_oil": 2,
+  "attack": 6,
+  "defense": 5,
+  "vision_range": "adjacent_8",
+  "attack_range": "adjacent_8",
+  "abilities": [],
+  "rarity": "silver",
+  "art": "",
+  "effect_text": "部署：随机压制一个敌方前线陆军。",
+  "flavor_text": "步兵.xlsx 导入",
+  "passives": [],
+  "triggers": {
+    "on_deploy": {
+      "actions": [
+        {
+          "op": "suppress",
+          "target": "enemy_front_row",
+          "filter": {
+            "layer": "ground"
+          },
+          "count": 1
+        }
+      ]
+    }
+  }
+}

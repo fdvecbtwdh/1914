@@ -1,0 +1,19 @@
+{
+  "id": "fra_intel_system",
+  "name": "情报系统",
+  "type": "order",
+  "nation": "french_empire",
+  "cost_g": 0,
+  "cost_k": 3,
+  "cost_oil": 0,
+  "rarity": "silver",
+  "art": "",
+  "effect_text": "揭示一条阵线的战争迷雾，持续两回合。",
+  "flavor_text": "步兵.xlsx 导入",
+  "abilities": [],
+  "triggers": {
+    "on_play": {
+      "actions": []
+    }
+  }
+}

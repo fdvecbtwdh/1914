@@ -1,0 +1,26 @@
+{
+  "id": "fra_solidify_line",
+  "name": "稳固阵线",
+  "type": "order",
+  "nation": "french_empire",
+  "cost_g": 0,
+  "cost_k": 3,
+  "cost_oil": 0,
+  "rarity": "silver",
+  "art": "",
+  "effect_text": "使两个友方单位获得守护。",
+  "flavor_text": "步兵.xlsx 导入",
+  "abilities": [],
+  "triggers": {
+    "on_play": {
+      "actions": [
+        {
+          "op": "grant_ability",
+          "target": "friendly_field",
+          "count": 2,
+          "ability": "守护"
+        }
+      ]
+    }
+  }
+}

@@ -377,8 +377,8 @@ static func start_turn(state: BattleState) -> BattleState:
 	player.resources["G"] += 150
 	# Z = 先手 1+2x / 后手 2+2x, 上限 25
 	player.resources["Z"] = _calc_z(new_state.active_player_index, new_state.turn)
-	# K = 回合数, 上限 10
-	player.resources["K"] = min(new_state.turn, 10)
+	# K = 回合数, 上限 10（+ 指挥点槽加成，见「统一调度」）
+	player.resources["K"] = mini(new_state.turn + player.k_bonus, 10 + player.k_bonus)
 	# 抽 1 张
 	_draw_one(new_state, new_state.active_player_index)
 	# 重置单位行动标记（Phase 3 扩展：同时重置 has_attacked, move_count）
@@ -415,14 +415,14 @@ static func _apply_repair(state: BattleState, player_idx: int) -> void:
 					u.defense = min(u.max_defense, u.defense + repair)
 
 
-## 6A.2 on_turn_start 触发（拥有者回合开始）
-static func _fire_turn_triggers(state: BattleState, player_idx: int) -> void:
+## 6A.2 回合触发器（on_turn_start = 拥有者回合开始 / on_turn_end = 拥有者回合结束）
+static func _fire_turn_triggers(state: BattleState, player_idx: int, trigger_name: String = "on_turn_start") -> void:
 	for layer in ["ground", "air"]:
 		for r in range(state.board.rows):
 			for c in range(state.board.cols):
 				var u: BattleState.UnitData = state.board.get_unit(r, c, layer)
 				if u != null and u.owner_index == player_idx:
-					GameEffects.fire_unit_trigger(state, u, r, c, layer, "on_turn_start")
+					GameEffects.fire_unit_trigger(state, u, r, c, layer, trigger_name)
 
 
 static func end_turn(state: BattleState) -> BattleState:
@@ -434,6 +434,8 @@ static func end_turn(state: BattleState) -> BattleState:
 	_clear_suppressed(new_state, new_state.active_player_index)
 	# 3A.1 巡逻确认：结束行动一方的回合结束时，本回合未攻击过的战斗机自动进入巡逻
 	_confirm_patrol(new_state, new_state.active_player_index)
+	# 2026-11 on_turn_end 触发：结束行动的拥有者单位在回合结束时结算（「轰炸机1」等）
+	_fire_turn_triggers(new_state, new_state.active_player_index, "on_turn_end")
 	# 切换玩家
 	new_state.active_player_index = 1 - new_state.active_player_index
 	if new_state.active_player_index == 0:

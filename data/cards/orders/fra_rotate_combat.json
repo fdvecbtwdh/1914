@@ -1,0 +1,19 @@
+{
+  "id": "fra_rotate_combat",
+  "name": "轮换战斗",
+  "type": "order",
+  "nation": "french_empire",
+  "cost_g": 0,
+  "cost_k": 6,
+  "cost_oil": 0,
+  "rarity": "common",
+  "art": "",
+  "effect_text": "所有友方步兵、坦克获得「血量低于2时与后方单位交换位置，否则无法撤退」。",
+  "flavor_text": "步兵.xlsx 导入",
+  "abilities": [],
+  "triggers": {
+    "on_play": {
+      "actions": []
+    }
+  }
+}

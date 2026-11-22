@@ -20,6 +20,17 @@ class_name GameEffects
 ##   destroy_random  {max_cost: n}                                    随机消灭费用≤n 的敌方单位
 ##   retreat_random  {}                                               随机使一个敌方单位后退
 ##   filter 字段：{ability: "响应", nation: "german_empire", unit_class: "tank", excludes_self: true}
+##
+## ── 2026-11 新增 op（步兵.xlsx 卡牌导入）──
+##   damage_area     {target: "enemy_front_row"|..., filter: {...layer:"ground"}, amount: n}  范围伤害
+##   damage_random   {target: "enemy_field"|..., filter: {...}, amount: n, salt}              随机单体伤害
+##   repair_random   {target: "friendly_field", filter: {...}, amount: n}                     随机修复
+##   grant_ability   {target: "friendly_field", filter: {...}, ability: "防空", count?: n}    授予词条
+##   clear_suppress  {target: "friendly_field"}                                               解除压制
+##   front_control   {target: "enemy_front_row", amount: 25}                                  战线占领度向施放方推进
+##   resource        {who: "self"|"enemy", kind: "G"|"K"|"Z"|"K_SLOT", amount: n}            资源 / 指挥点槽变动
+##   作用域 spec：enemy_field / friendly_field / enemy_front_row / friendly_front_row /
+##                enemy_rear_row / friendly_rear_row（filter 可带 layer: "ground"|"air" 收窄图层）
 
 
 ## 执行一组效果（顺序结算）
@@ -69,6 +80,20 @@ static func run_effect(state: BattleState, e: Dictionary, ctx: Dictionary) -> vo
 			_do_destroy_self(state, e, ctx)
 		"add_to_hand":
 			_do_add_to_hand(state, e, ctx)
+		"damage_area":
+			_do_damage_area(state, e, ctx)
+		"damage_random":
+			_do_damage_random(state, e, ctx)
+		"repair_random":
+			_do_repair_random(state, e, ctx)
+		"grant_ability":
+			_do_grant_ability(state, e, ctx)
+		"clear_suppress":
+			_do_clear_suppress(state, e, ctx)
+		"front_control":
+			_do_front_control(state, e, ctx)
+		"resource":
+			_do_resource(state, e, ctx)
 		_:
 			printerr("[GameEffects] unknown op: %s (recorded, skipped)" % op)
 			# 未知效果不中断对局——记入日志便于发现卡牌数据问题
@@ -143,8 +168,18 @@ static func template_def(state: BattleState, card_id: String) -> int:
 static func _do_suppress(state: BattleState, e: Dictionary, ctx: Dictionary) -> void:
 	var count: int = int(e.get("count", 1))
 	var target_scope: String = str(e.get("target", "enemy_line"))
+	var owner_idx: int = int(ctx.get("owner_idx", 0))
+	# 2026-11：显式作用域（敌方/己方全场或某一行，可按 layer 过滤）
+	if target_scope in ["enemy_field", "friendly_field", "enemy_front_row", "friendly_front_row", "enemy_rear_row", "friendly_rear_row"]:
+		var scoped := scope_units(state, owner_idx, target_scope, e.get("filter", {}))
+		var limit: int = scoped.size()
+		if target_scope != "enemy_field" and count > 0 and count < 99:
+			limit = mini(count, scoped.size())
+		for i in range(limit):
+			scoped[i]["unit"].suppressed = true
+		return
 	# 目标：优先 ctx 指定行的敌方（enemy_line），count 很大视为全线压制
-	var victims := collect_units(state, ctx.get("owner_idx", 0), "enemy_field", {}, null)
+	var victims := collect_units(state, owner_idx, "enemy_field", {}, null)
 	if victims.is_empty():
 		return
 	if target_scope == "enemy_field":
@@ -537,3 +572,149 @@ static func _do_add_to_hand(state: BattleState, e: Dictionary, ctx: Dictionary) 
 	var owner_idx: int = int(ctx.get("owner_idx", 0))
 	for i in range(count):
 		state.players[owner_idx].hand.append(card_id)
+
+## ── 2026-11 新增原语实现：批量 / 范围 / 资源（步兵.xlsx 卡牌导入）──
+
+## 某方前线行（P0 = 1，P1 = rows - 2）
+static func front_row_of(owner_idx: int, rows: int) -> int:
+	return 1 if owner_idx == 0 else rows - 2
+
+
+## 某方后方行（P0 = 0，P1 = rows - 1）
+static func rear_row_of(owner_idx: int, rows: int) -> int:
+	return 0 if owner_idx == 0 else rows - 1
+
+
+## 按作用域收集单位。spec 见文件头「作用域 spec」；filter 额外认 layer: "ground"|"air"（缺省两层都扫）
+static func scope_units(state: BattleState, owner_idx: int, spec: String, filter: Dictionary) -> Array:
+	var layers: Array = ["ground", "air"]
+	var want_layer: String = str(filter.get("layer", ""))
+	if want_layer != "":
+		layers = [want_layer]
+	var out: Array = []
+	var field_owner: int = -1
+	if spec == "friendly_field":
+		field_owner = owner_idx
+	elif spec == "enemy_field":
+		field_owner = 1 - owner_idx
+	if field_owner != -1:
+		for layer in layers:
+			for r in range(state.board.rows):
+				for c in range(state.board.cols):
+					var u: BattleState.UnitData = state.board.get_unit(r, c, layer)
+					if u != null and u.owner_index == field_owner and _matches_filter(state, u, filter):
+						out.append({"unit": u, "row": r, "col": c, "layer": layer})
+		return out
+	var row: int = -1
+	var row_owner: int = owner_idx
+	match spec:
+		"enemy_front_row":
+			row_owner = 1 - owner_idx
+			row = front_row_of(row_owner, state.board.rows)
+		"friendly_front_row":
+			row = front_row_of(owner_idx, state.board.rows)
+		"enemy_rear_row":
+			row_owner = 1 - owner_idx
+			row = rear_row_of(row_owner, state.board.rows)
+		"friendly_rear_row":
+			row = rear_row_of(owner_idx, state.board.rows)
+	if row < 0 or row >= state.board.rows:
+		return out
+	for layer in layers:
+		for c in range(state.board.cols):
+			var ru: BattleState.UnitData = state.board.get_unit(row, c, layer)
+			if ru != null and ru.owner_index == row_owner and _matches_filter(state, ru, filter):
+				out.append({"unit": ru, "row": row, "col": c, "layer": layer})
+	return out
+
+
+## 对一批单位结算伤害（defense ≤ 0 立即消灭），返回消灭数
+static func damage_units(state: BattleState, hits: Array, amount: int, killer_idx: int) -> int:
+	var killed: int = 0
+	for h in hits:
+		var u: BattleState.UnitData = h["unit"]
+		if u == null:
+			continue
+		u.defense -= amount
+		if u.defense <= 0:
+			GameLogic.destroy_unit(state, int(h["row"]), int(h["col"]), str(h["layer"]), killer_idx)
+			killed += 1
+	return killed
+
+
+static func _do_damage_area(state: BattleState, e: Dictionary, ctx: Dictionary) -> void:
+	var owner_idx: int = int(ctx.get("owner_idx", 0))
+	var hits := scope_units(state, owner_idx, str(e.get("target", "enemy_front_row")), e.get("filter", {}))
+	damage_units(state, hits, int(e.get("amount", 1)), owner_idx)
+
+
+static func _do_damage_random(state: BattleState, e: Dictionary, ctx: Dictionary) -> void:
+	var owner_idx: int = int(ctx.get("owner_idx", 0))
+	var hits := scope_units(state, owner_idx, str(e.get("target", "enemy_field")), e.get("filter", {}))
+	if hits.is_empty():
+		return
+	var pick: Dictionary = hits[state_rand(state, str(e.get("salt", "damage_random"))) % hits.size()]
+	damage_units(state, [pick], int(e.get("amount", 1)), owner_idx)
+
+
+static func _do_repair_random(state: BattleState, e: Dictionary, ctx: Dictionary) -> void:
+	var owner_idx: int = int(ctx.get("owner_idx", 0))
+	var amount: int = int(e.get("amount", 1))
+	var hits := scope_units(state, owner_idx, str(e.get("target", "friendly_field")), e.get("filter", {}))
+	var damaged: Array = hits.filter(func(h): return h["unit"].max_defense > 0 and h["unit"].defense < h["unit"].max_defense)
+	if damaged.is_empty():
+		return
+	var pick: Dictionary = damaged[state_rand(state, str(e.get("salt", "repair_random"))) % damaged.size()]
+	var u: BattleState.UnitData = pick["unit"]
+	u.defense = mini(u.defense + amount, u.max_defense)
+
+
+static func _do_grant_ability(state: BattleState, e: Dictionary, ctx: Dictionary) -> void:
+	var owner_idx: int = int(ctx.get("owner_idx", 0))
+	var ability: String = str(e.get("ability", ""))
+	if ability == "":
+		return
+	var hits := scope_units(state, owner_idx, str(e.get("target", "friendly_field")), e.get("filter", {}))
+	var count: int = int(e.get("count", 0))
+	var limit: int = hits.size() if count <= 0 else mini(count, hits.size())
+	for i in range(limit):
+		var u: BattleState.UnitData = hits[i]["unit"]
+		if not u.abilities.has(ability):
+			u.abilities.append(ability)
+
+
+static func _do_clear_suppress(state: BattleState, e: Dictionary, ctx: Dictionary) -> void:
+	var owner_idx: int = int(ctx.get("owner_idx", 0))
+	for h in scope_units(state, owner_idx, str(e.get("target", "friendly_field")), e.get("filter", {})):
+		h["unit"].suppressed = false
+
+
+## 战线占领度向施放方推进（amount > 0；结果夹在 -100..100）
+static func _do_front_control(state: BattleState, e: Dictionary, ctx: Dictionary) -> void:
+	var owner_idx: int = int(ctx.get("owner_idx", 0))
+	var spec: String = str(e.get("target", "enemy_front_row"))
+	var row: int = front_row_of(1 - owner_idx, state.board.rows)
+	if spec == "friendly_front_row":
+		row = front_row_of(owner_idx, state.board.rows)
+	elif spec == "row":
+		row = int(e.get("row", -1))
+	if row < 0 or row >= state.board.rows:
+		return
+	var amount: int = int(e.get("amount", 25))
+	var dir: int = 1 if owner_idx == 0 else -1
+	state.front_control[row] = clampi(int(state.front_control[row]) + dir * amount, -100, 100)
+
+
+static func _do_resource(state: BattleState, e: Dictionary, ctx: Dictionary) -> void:
+	var owner_idx: int = int(ctx.get("owner_idx", 0))
+	var who: String = str(e.get("who", "self"))
+	var target_idx: int = (1 - owner_idx) if who == "enemy" else owner_idx
+	if target_idx < 0 or target_idx >= state.players.size():
+		return
+	var player := state.players[target_idx]
+	var kind: String = str(e.get("kind", "G"))
+	var amount: int = int(e.get("amount", 0))
+	if kind == "K_SLOT":
+		player.k_bonus = maxi(0, player.k_bonus + amount)
+		return
+	player.resources[kind] = maxi(0, int(player.resources.get(kind, 0)) + amount)

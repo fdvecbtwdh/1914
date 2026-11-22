@@ -1,0 +1,19 @@
+{
+  "id": "fra_breakthrough_encircle",
+  "name": "突入包围",
+  "type": "order",
+  "nation": "french_empire",
+  "cost_g": 0,
+  "cost_k": 3,
+  "cost_oil": 0,
+  "rarity": "common",
+  "art": "",
+  "effect_text": "指向一个敌方单位和友方单位，使其交战直到其中一个离场。",
+  "flavor_text": "步兵.xlsx 导入",
+  "abilities": [],
+  "triggers": {
+    "on_play": {
+      "actions": []
+    }
+  }
+}

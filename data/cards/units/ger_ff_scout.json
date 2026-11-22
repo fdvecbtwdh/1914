@@ -1,0 +1,30 @@
+{
+  "id": "ger_ff_scout",
+  "name": "FF 型侦察机",
+  "nation": "german_empire",
+  "type": "unit",
+  "unit_class": "fighter",
+  "cost_g": 52,
+  "cost_z": 2,
+  "cost_oil": 1,
+  "attack": 2,
+  "defense": 2,
+  "vision_range": "front_3x2",
+  "attack_range": "column_and_neighbors",
+  "abilities": [],
+  "rarity": "common",
+  "art": "",
+  "effect_text": "部署：揭示一个敌方单位。",
+  "flavor_text": "步兵.xlsx 导入",
+  "passives": [],
+  "triggers": {
+    "on_deploy": {
+      "actions": [
+        {
+          "op": "reveal_stealth",
+          "count": 1
+        }
+      ]
+    }
+  }
+}

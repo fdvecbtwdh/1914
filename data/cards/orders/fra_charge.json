@@ -1,0 +1,24 @@
+{
+  "id": "fra_charge",
+  "name": "冲锋",
+  "type": "order",
+  "nation": "french_empire",
+  "cost_g": 0,
+  "cost_k": 2,
+  "cost_oil": 0,
+  "rarity": "common",
+  "art": "",
+  "effect_text": "本回合所有友方单位行动花费-1，移除压制。",
+  "flavor_text": "步兵.xlsx 导入",
+  "abilities": [],
+  "triggers": {
+    "on_play": {
+      "actions": [
+        {
+          "op": "clear_suppress",
+          "target": "friendly_field"
+        }
+      ]
+    }
+  }
+}

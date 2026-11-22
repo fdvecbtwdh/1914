@@ -1,0 +1,20 @@
+{
+  "id": "fra_breget_19",
+  "name": "布雷盖 19 侦察机",
+  "nation": "french_empire",
+  "type": "unit",
+  "unit_class": "fighter",
+  "cost_g": 240,
+  "cost_z": 8,
+  "cost_oil": 2,
+  "attack": 4,
+  "defense": 3,
+  "vision_range": "front_3x2",
+  "attack_range": "column_and_neighbors",
+  "abilities": [],
+  "rarity": "silver",
+  "art": "",
+  "effect_text": "本单位在场时，敌方支援阵线失去战争迷雾。",
+  "flavor_text": "步兵.xlsx 导入",
+  "passives": []
+}

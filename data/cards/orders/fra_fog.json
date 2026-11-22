@@ -1,0 +1,19 @@
+{
+  "id": "fra_fog",
+  "name": "迷雾",
+  "type": "order",
+  "nation": "french_empire",
+  "cost_g": 0,
+  "cost_k": 4,
+  "cost_oil": 0,
+  "rarity": "gold",
+  "art": "",
+  "effect_text": "直到下下个友方回合开始，双方视野压制至最低。",
+  "flavor_text": "步兵.xlsx 导入",
+  "abilities": [],
+  "triggers": {
+    "on_play": {
+      "actions": []
+    }
+  }
+}

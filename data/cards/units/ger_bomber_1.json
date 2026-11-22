@@ -1,0 +1,32 @@
+{
+  "id": "ger_bomber_1",
+  "name": "轰炸机1",
+  "nation": "german_empire",
+  "type": "unit",
+  "unit_class": "bomber",
+  "cost_g": 48,
+  "cost_z": 2,
+  "cost_oil": 1,
+  "attack": 1,
+  "defense": 2,
+  "vision_range": "front_3x2",
+  "attack_range": "column_and_neighbors",
+  "abilities": [],
+  "rarity": "silver",
+  "art": "",
+  "effect_text": "回合结束时对一个单位造成一点伤害。",
+  "flavor_text": "步兵.xlsx 导入",
+  "passives": [],
+  "triggers": {
+    "on_turn_end": {
+      "actions": [
+        {
+          "op": "damage_random",
+          "target": "enemy_field",
+          "amount": 1,
+          "salt": "ger_bomber_1"
+        }
+      ]
+    }
+  }
+}

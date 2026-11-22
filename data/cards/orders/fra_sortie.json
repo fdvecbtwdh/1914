@@ -1,0 +1,28 @@
+{
+  "id": "fra_sortie",
+  "name": "出动",
+  "type": "order",
+  "nation": "french_empire",
+  "cost_g": 0,
+  "cost_k": 3,
+  "cost_oil": 0,
+  "rarity": "common",
+  "art": "",
+  "effect_text": "指向一片空域，压制该空域所有空军。",
+  "flavor_text": "步兵.xlsx 导入",
+  "abilities": [],
+  "triggers": {
+    "on_play": {
+      "actions": [
+        {
+          "op": "suppress",
+          "target": "enemy_field",
+          "filter": {
+            "layer": "air"
+          },
+          "count": 99
+        }
+      ]
+    }
+  }
+}

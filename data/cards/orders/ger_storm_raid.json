@@ -1,0 +1,19 @@
+{
+  "id": "ger_storm_raid",
+  "name": "暴风突袭",
+  "type": "order",
+  "nation": "german_empire",
+  "cost_g": 0,
+  "cost_k": 5,
+  "cost_oil": 0,
+  "rarity": "common",
+  "art": "",
+  "effect_text": "使前线所有友方陆军与一个敌方前线陆军交战，若将其消灭则进入该位置。",
+  "flavor_text": "步兵.xlsx 导入",
+  "abilities": [],
+  "triggers": {
+    "on_play": {
+      "actions": []
+    }
+  }
+}

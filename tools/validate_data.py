@@ -10,6 +10,7 @@ cards = {}
 
 ROOT = Path(__file__).resolve().parent.parent
 UNITS_DIR = ROOT / "data" / "cards" / "units"
+ORDERS_DIR = ROOT / "data" / "cards" / "orders"
 DECKS_DIR = ROOT / "data" / "decks"
 
 REQUIRED_FIELDS = {
@@ -24,7 +25,20 @@ REQUIRED_FIELDS = {
     "abilities": list,
     "rarity": str,
 }
+# 指令卡没有攻防/兵种/视野字段，单独要求
+REQUIRED_ORDER_FIELDS = {
+    "id": str,
+    "name": str,
+    "type": str,
+    "cost_k": int,
+    "rarity": str,
+}
 RARITIES = {"common", "silver", "gold"}
+# 视野/射程必须是引擎认识的取值
+KNOWN_RANGES = {
+    "adjacent_4", "adjacent_8", "adjacent_8_forward",
+    "front_3x2", "front_3x3", "frontline_only", "column_and_neighbors", "global", "none",
+}
 errors = []
 
 
@@ -32,22 +46,27 @@ def err(path, msg):
     errors.append(f"{path}: {msg}")
 
 
-def main():
-    if not UNITS_DIR.is_dir():
-        errors.append(f"missing directory: {UNITS_DIR}")
-        return finish()
-
-    for f in sorted(UNITS_DIR.glob("*.json")):
+def check_dir(folder, required, expected_type):
+    """扫描一个卡牌目录：字段/类型/唯一性/稀有度/数值/视野射程校验。"""
+    if not folder.is_dir():
+        errors.append(f"missing directory: {folder}")
+        return
+    for f in sorted(folder.glob("*.json")):
         try:
             data = json.loads(f.read_text(encoding="utf-8"))
         except (json.JSONDecodeError, UnicodeDecodeError) as e:
             err(f, f"invalid JSON: {e}")
             continue
-        for field, expected in REQUIRED_FIELDS.items():
+        if not isinstance(data, dict):
+            err(f, "top-level JSON must be an object")
+            continue
+        for field, expected in required.items():
             if field not in data:
                 err(f, f"missing field '{field}'")
             elif not isinstance(data[field], expected) or isinstance(data[field], bool):
                 err(f, f"field '{field}' has wrong type (expected {expected.__name__})")
+        if data.get("type") != expected_type:
+            err(f, f"type must be '{expected_type}', got '{data.get('type')}'")
         if "id" in data:
             cid = data["id"]
             if cid in cards:
@@ -55,18 +74,21 @@ def main():
             cards[cid] = f
         if data.get("rarity") not in RARITIES:
             err(f, f"invalid rarity '{data.get('rarity')}'")
-        for field in ("cost_g", "cost_z", "attack", "defense"):
+        for field in ("cost_g", "cost_z", "cost_k", "cost_oil", "attack", "defense"):
             v = data.get(field)
             if isinstance(v, int) and not isinstance(v, bool) and v < 0:
                 err(f, f"'{field}' must be >= 0")
-        # 视野/射程必须是引擎认识的取值
-        known_ranges = {
-            "adjacent_4", "adjacent_8", "adjacent_8_forward",
-            "front_3x2", "front_3x3", "frontline_only", "column_and_neighbors", "global", "none",
-        }
         for field in ("vision_range", "attack_range"):
-            if field in data and data[field] not in known_ranges:
+            if field in data and data[field] not in KNOWN_RANGES:
                 err(f, f"unknown {field} '{data[field]}'")
+        abilities = data.get("abilities")
+        if isinstance(abilities, list) and not all(isinstance(a, str) for a in abilities):
+            err(f, "'abilities' must be a list of strings")
+
+
+def main():
+    check_dir(UNITS_DIR, REQUIRED_FIELDS, "unit")
+    check_dir(ORDERS_DIR, REQUIRED_ORDER_FIELDS, "order")
 
     for f in sorted(DECKS_DIR.glob("*.json")):
         try:

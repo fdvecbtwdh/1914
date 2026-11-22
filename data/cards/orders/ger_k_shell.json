@@ -1,0 +1,19 @@
+{
+  "id": "ger_k_shell",
+  "name": "K弹",
+  "type": "order",
+  "nation": "german_empire",
+  "cost_g": 0,
+  "cost_k": 4,
+  "cost_oil": 0,
+  "rarity": "common",
+  "art": "",
+  "effect_text": "使所有友方步兵获得「对抗装甲单位时，+1攻击力」。",
+  "flavor_text": "步兵.xlsx 导入",
+  "abilities": [],
+  "triggers": {
+    "on_play": {
+      "actions": []
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "neu_rail_transport",
+  "name": "铁道运输",
+  "type": "order",
+  "nation": "neutral",
+  "cost_g": 0,
+  "cost_k": 1,
+  "cost_oil": 0,
+  "rarity": "common",
+  "art": "",
+  "effect_text": "使手中一张单位获得+1+1和相应。",
+  "flavor_text": "步兵.xlsx 导入",
+  "abilities": [],
+  "triggers": {
+    "on_play": {
+      "actions": []
+    }
+  }
+}
