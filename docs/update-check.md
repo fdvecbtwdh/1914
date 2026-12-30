@@ -13,7 +13,7 @@
 | `scripts/ui/settings_panel.gd` | 设置 → 「关于」→「检查更新」按钮（手动检查；发现新版本直接打开 `UpdatePanel`） |
 | `scripts/debug/debug_ops.gd` | 调试命令 `update`（立即检查）+ 调试菜单「系统」页「检查更新」按钮 |
 | `tests/test_update_check.gd` | 回归测试（89 项断言，已接入 CI） |
-| `project.godot` | `application/config/version = "0.1.0"` 是「当前版本」的唯一来源 |
+| `project.godot` | `application/config/version = "0.2.0"` 是「当前版本」的唯一来源 |
 
 ## 数据源
 
@@ -125,7 +125,8 @@ static func asset_url_for_platform(info: Dictionary, os_name := "") -> String
   `asset_url_for_platform` 依赖附件命名约定（名字含 `Windows`/`Android` 且后缀 `.zip`/`.apk`），改 CI 产物命名要同步这里。
 - GitHub 响应里 `body` / `html_url` / `assets` 为 `null` 时按空字符串 / 空数组处理（不会显示成 `<null>`）。
 - `settings.cfg` 解析失败（文件损坏）时不写盘，只打一条 `[UpdateChecker] cannot parse …`，避免覆盖其它节。
-- 只查「latest」：`prerelease` 的 Release 不会被 GitHub 的 `/releases/latest` 返回（beta 版不推送更新提示）。
+- 只查「latest」：`prerelease` 的 Release 不会被 GitHub 的 `/releases/latest` 返回
+  （beta 版不推送更新提示；每次 push 到 master 由 CI 自动更新的滚动预发布 `nightly` 也是 prerelease，同样不会触发更新提示）。
 - 下载按钮只是用系统浏览器打开附件链接，不做应用内下载/自动安装/校验。
 - 更新检查没有本地缓存 `body`：重启后未完成检查前不会再显示上次发现的版本横幅（`get_last_info()` 是内存态）。
 - 更新面板/横幅文案已接入 i18n（`data/i18n/ui_en.json`）；日志（`[UpdateChecker] …`）不翻译。

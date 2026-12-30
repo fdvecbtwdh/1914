@@ -48,7 +48,7 @@
 - **联机**：默认中继地址 + 「应用」、默认主机 IP + 「应用」；非法输入在面板底部状态行提示。
 - **调试**：显示调试按钮（提示「修改后需重启游戏生效。」）+ 只读信息：调试菜单当前是否启用（`/root/DebugMenu.is_enabled()`）、版本号。
 - **键位**：见下节。
-- **关于**：版本号（`ProjectSettings` 的 `application/config/version`，当前 `0.1.0`）、Godot 版本、「打开用户数据目录」、「恢复默认设置」（面板内二段确认：确认恢复默认？[确认][取消]）、「检查更新」（调 `UpdateChecker.check_now(true)`：发现新版本打开 `UpdatePanel`、已是最新/失败在状态行提示；见 `docs/update-check.md`）。
+- **关于**：版本号（`ProjectSettings` 的 `application/config/version`，当前 `0.2.0`）、Godot 版本、「打开用户数据目录」、「恢复默认设置」（面板内二段确认：确认恢复默认？[确认][取消]）、「检查更新」（调 `UpdateChecker.check_now(true)`：发现新版本打开 `UpdatePanel`、已是最新/失败在状态行提示；见 `docs/update-check.md`）。
 
 面板行为：`Esc` 关闭面板（键位捕捉状态下 `Esc` 仅取消捕捉）；关闭按钮 `queue_free()`；任何控件变更立即 `Settings.set_value(...)`。深色半透明 `StyleBoxFlat`（背景色 + 圆角，不使用分边 border 属性，避免 Android 导出模板缺属性）。
 

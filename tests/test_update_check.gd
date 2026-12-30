@@ -102,7 +102,11 @@ func _test_parse_release() -> void:
 	print("[parse release]")
 	var uc = get_node_or_null("/root/UpdateChecker")
 	_check(uc != null, "UpdateChecker autoload exists under /root")
-	_check(UpdateChecker.current_version() == "0.1.0", "current_version reads project.godot (0.1.0), got %s" % UpdateChecker.current_version())
+	var cfg_version := str(ProjectSettings.get_setting("application/config/version", ""))
+	_check(UpdateChecker.current_version() == cfg_version and cfg_version != "",
+		"current_version reads project.godot (%s), got %s" % [cfg_version, UpdateChecker.current_version()])
+	_check(not UpdateChecker.parse_version(cfg_version).is_empty(),
+		"project.godot config/version is a parseable version (%s)" % cfg_version)
 
 	var json_text := JSON.stringify({
 		"tag_name": "v0.2.0",
