@@ -107,47 +107,51 @@ static func describe_action(a: Dictionary, before: Dictionary = {}) -> String:
 	var t: String = str(a.get("type", ""))
 	match t:
 		"purchase":
-			return "购买 %s" % _card_name(str(a.get("card_id", "")))
+			return String(TranslationServer.translate("购买 %s")) % _card_name(str(a.get("card_id", "")))
 		"deploy":
-			return "部署 %s 至 (%d, %d)" % [_card_name(str(a.get("card_id", ""))), int(a.get("row", 0)), int(a.get("col", 0))]
+			return String(TranslationServer.translate("部署 %s 至 (%d, %d)")) % [_card_name(str(a.get("card_id", ""))), int(a.get("row", 0)), int(a.get("col", 0))]
 		"move":
 			var f: Array = a.get("from", [0, 0])
 			var to: Array = a.get("to", [0, 0])
-			return "移动 %s (%d, %d) → (%d, %d)" % [_unit_label(a, before), f[0], f[1], to[0], to[1]]
+			return String(TranslationServer.translate("移动 %s (%d, %d) → (%d, %d)")) % [_unit_label(a, before), f[0], f[1], to[0], to[1]]
 		"attack":
 			var f2: Array = a.get("from", [0, 0])
 			var to2: Array = a.get("to", [0, 0])
-			return "%s (%d, %d) 攻击 (%d, %d)，造成 %d 伤害" % [_unit_label(a, before), f2[0], f2[1], to2[0], to2[1], int(a.get("damage", 0))]
+			return String(TranslationServer.translate("%s (%d, %d) 攻击 (%d, %d)，造成 %d 伤害")) % [_unit_label(a, before), f2[0], f2[1], to2[0], to2[1], int(a.get("damage", 0))]
 		"destroy":
-			return "%s 被消灭" % _card_name(str(a.get("card_id", "")))
+			return String(TranslationServer.translate("%s 被消灭")) % _card_name(str(a.get("card_id", "")))
 		"counter":
-			return "反击，造成 %d 伤害" % int(a.get("damage", 0))
+			return String(TranslationServer.translate("反击，造成 %d 伤害")) % int(a.get("damage", 0))
 		"supply":
-			return "补给：修复相邻友方 %d 点" % int(a.get("amount", 0))
+			return String(TranslationServer.translate("补给：修复相邻友方 %d 点")) % int(a.get("amount", 0))
 		"rear_repair":
-			return "后方修复 (%d, %d)" % [int(a.get("row", 0)), int(a.get("col", 0))]
+			return String(TranslationServer.translate("后方修复 (%d, %d)")) % [int(a.get("row", 0)), int(a.get("col", 0))]
 		"air_combat":
-			return "空战爆发（第 %d 阵线）" % int(a.get("row", 0))
+			return String(TranslationServer.translate("空战爆发（第 %d 阵线）")) % int(a.get("row", 0))
 		"air_strike":
 			var af: Array = a.get("from", [0, 0])
 			var at: Array = a.get("to", [0, 0])
-			var label := "%s (%d, %d) 空战攻击 (%d, %d)，造成 %d 伤害" % [a.get("attacker", "单位"), af[0], af[1], at[0], at[1], int(a.get("damage", 0))]
+			var label := String(TranslationServer.translate("%s (%d, %d) 空战攻击 (%d, %d)，造成 %d 伤害")) % [a.get("attacker", String(TranslationServer.translate("单位"))), af[0], af[1], at[0], at[1], int(a.get("damage", 0))]
 			if bool(a.get("no_counter", false)):
-				label += "（免反击）"
+				label += String(TranslationServer.translate("（免反击）"))
 			return label
 		"air_combat_blocked":
-			return "空战未取胜，攻击被拦截作废"
+			return String(TranslationServer.translate("空战未取胜，攻击被拦截作废"))
 		"build_fort":
-			return "修筑工事于 (%d, %d)，防御 %d" % [int(a.get("to", [0, 0])[0]), int(a.get("to", [0, 0])[1]), int(a.get("defense", 0))]
+			return String(TranslationServer.translate("修筑工事于 (%d, %d)，防御 %d")) % [int(a.get("to", [0, 0])[0]), int(a.get("to", [0, 0])[1]), int(a.get("defense", 0))]
 		"end_turn":
-			return "结束回合"
+			return String(TranslationServer.translate("结束回合"))
 		"skip_phase":
-			return "跳过阶段"
+			return String(TranslationServer.translate("跳过阶段"))
 		_:
 			return t
 
 
 static func _card_name(card_id: String) -> String:
+	var key := "@card:%s:name" % card_id
+	var translated := String(TranslationServer.translate(key))
+	if translated != "" and translated != key:
+		return translated
 	var card_data: Resource = CardDataLoader.cards.get(card_id)
 	if card_data != null:
 		return str(card_data.card_name)
@@ -161,7 +165,7 @@ static func _unit_label(a: Dictionary, before: Dictionary) -> String:
 		for u in before.get("units", []):
 			if int(u.get("r", -1)) == int(f[0]) and int(u.get("c", -1)) == int(f[1]):
 				return _card_name(str(u.get("id", "")))
-	return "单位"
+	return String(TranslationServer.translate("单位"))
 
 
 ## 结算统计：从操作流精确推导双方数据（供结算菜单展示）
@@ -217,9 +221,9 @@ static func group_actions(replay: Dictionary, viewer_idx: int, named_players: bo
 		var phase: String = str(a.get("phase", "action"))
 		var side_label: String
 		if named_players:
-			side_label = "玩家%d 第%d回合" % [player + 1, turn]
+			side_label = String(TranslationServer.translate("玩家%d 第%d回合")) % [player + 1, turn]
 		else:
-			side_label = ("我方" if player == viewer_idx else "敌方") + " 第%d回合" % turn
+			side_label = String(TranslationServer.translate("我方 第%d回合" if player == viewer_idx else "敌方 第%d回合")) % turn
 		var grp: Dictionary = {}
 		for g in rounds:
 			if int(g["turn"]) == turn and int(g["side"]) == player:
@@ -228,7 +232,8 @@ static func group_actions(replay: Dictionary, viewer_idx: int, named_players: bo
 		if grp.is_empty():
 			grp = {"turn": turn, "side": player, "label": side_label, "snapshot_idx": i, "phases": []}
 			rounds.append(grp)
-		var phase_label: String = {"purchase": "购买", "deploy": "部署", "action": "行动"}.get(phase, phase)
+		var phase_key: String = {"purchase": "购买", "deploy": "部署", "action": "行动"}.get(phase, phase)
+		var phase_label: String = String(TranslationServer.translate(phase_key))
 		var ph: Dictionary = {}
 		for p2 in grp["phases"]:
 			if str(p2["phase"]) == phase:

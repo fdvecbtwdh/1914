@@ -22,6 +22,11 @@ static func attach(parent: Node) -> void:
 		return  # 已挂载，防重复
 	var banner: BetaBanner = BetaBanner.new()
 	banner.name = "BetaBanner"
+	var show := true
+	var st = parent.get_node_or_null("/root/Settings")
+	if st != null:
+		show = bool(st.get_value("show_beta_banner"))
+	banner.visible = show
 	parent.add_child(banner)
 	banner._follow_viewport()
 	var vp := parent.get_viewport()
@@ -50,7 +55,7 @@ func _init() -> void:
 	add_child(line_bottom)
 
 	label = Label.new()
-	label.text = BANNER_TEXT
+	label.text = tr(BANNER_TEXT)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	label.add_theme_font_size_override("font_size", 12)

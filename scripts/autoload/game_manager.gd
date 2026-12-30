@@ -27,6 +27,8 @@ var _replay_initial: Dictionary = {}
 var _replay_actions: Array = []
 var _replay_snapshots: Array = []
 var _replay_game_id: String = ""
+## 结算只走一次：game_over 与「对手断线」都可能触发结算，且调试命令（win）也能触发 game_over
+var _result_shown := false
 
 
 func _ready() -> void:
@@ -275,7 +277,8 @@ func _setup_battle() -> void:
 		var director := AIDirector.new()
 		director.name = "AIDirector"
 		scene.add_child(director)
-		director.setup(turn_manager, ai_player_idx, ai_difficulty)
+		director.setup(turn_manager, ai_player_idx, ai_difficulty, float(Settings.get_value("ai_speed")))
+		director.debug_log = bool(Settings.get_value("ai_debug_log"))
 
 	# ── 启动对局 ──（中继房主在对手入房前保持等待，绝不能误开本地局）
 	if game_mode == GameMode.LOCAL:
@@ -310,6 +313,7 @@ func _on_net_game_start(payload: Dictionary) -> void:
 ## 开局：拍初始快照（start_game 成功后调用）
 func _begin_replay_capture(game_id: String) -> void:
 	_replay_game_id = game_id
+	_result_shown = false
 	_replay_actions.clear()
 	_replay_snapshots.clear()
 	if turn_manager != null and turn_manager.battle_state != null:
@@ -322,6 +326,9 @@ func _begin_replay_capture(game_id: String) -> void:
 func _finish_replay_and_show_result(winner: int) -> void:
 	if turn_manager == null or turn_manager.battle_state == null:
 		return
+	if _result_shown:
+		return  # 幂等：game_over / 对手断线 / 调试 win 多路触发时只弹一次结算、只上传一份录像
+	_result_shown = true
 	var game_id := _replay_game_id if _replay_game_id != "" else NetworkManager.replay_game_id()
 	var mode := "local" if game_mode == GameMode.LOCAL else "net"
 	var replay := ReplayStore.build_replay(game_id, mode, winner, _replay_initial, _replay_actions, _replay_snapshots)
@@ -336,6 +343,7 @@ func _finish_replay_and_show_result(winner: int) -> void:
 func _on_battle_scene_exited() -> void:
 	_battle_ready = false
 	_applying_remote = false
+	_result_shown = false
 	turn_manager = null
 	if _on_net_action_fn != null and NetworkManager.action_received.is_connected(_on_net_action_fn):
 		NetworkManager.action_received.disconnect(_on_net_action_fn)

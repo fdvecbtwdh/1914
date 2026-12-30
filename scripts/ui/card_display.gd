@@ -28,7 +28,7 @@ func setup(data: Resource) -> void:
 	add_child(bg)
 
 	var label = Label.new()
-	label.text = data.card_name
+	label.text = I18n.card_name(str(data.id))
 	label.add_theme_font_size_override("font_size", 12)
 	label.position = Vector2(4, 4)
 	add_child(label)

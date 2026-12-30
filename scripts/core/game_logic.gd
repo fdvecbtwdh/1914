@@ -73,19 +73,19 @@ static func purchase_card(state: BattleState, player_idx: int, card_id: String) 
 static func can_deploy(state: BattleState, player_idx: int, card_id: String) -> Dictionary:
 	var player = state.players[player_idx]
 	if not player.hand.has(card_id):
-		return {"ok": false, "reason": "不在手牌"}
+		return {"ok": false, "reason": String(TranslationServer.translate("不在手牌"))}
 	var card_data: Resource = CardDataLoader.cards.get(card_id)
 	if card_data == null or card_data.type != "unit":
-		return {"ok": false, "reason": "不可部署的卡"}
+		return {"ok": false, "reason": String(TranslationServer.translate("不可部署的卡"))}
 	if state.phase != "deploy":
-		return {"ok": false, "reason": "不在部署阶段"}
+		return {"ok": false, "reason": String(TranslationServer.translate("不在部署阶段"))}
 	var purchase_turn: int = player.hand_card_purchase_turn.get(card_id, -1)
 	if purchase_turn == state.turn and not card_data.abilities.has("响应"):
-		return {"ok": false, "reason": "本回合购买，需\"响应\"才能部署"}
+		return {"ok": false, "reason": String(TranslationServer.translate("本回合购买，需\"响应\"才能部署"))}
 	if player.resources["Z"] < card_data.cost_z:
-		return {"ok": false, "reason": "战争点 Z 不足（需 %d）" % card_data.cost_z}
+		return {"ok": false, "reason": String(TranslationServer.translate("战争点 Z 不足（需 %d）")) % card_data.cost_z}
 	if get_deployable_rows(state, player_idx, card_id).is_empty():
-		return {"ok": false, "reason": "无可部署位置"}
+		return {"ok": false, "reason": String(TranslationServer.translate("无可部署位置"))}
 	return {"ok": true, "reason": ""}
 
 

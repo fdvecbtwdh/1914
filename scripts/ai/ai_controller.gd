@@ -14,6 +14,7 @@ var ai_player_idx: int = 1
 var difficulty: String = "normal"
 var action_interval: float = ACTION_INTERVAL  # 测试可置 0（每帧一行动，快速对局）
 var debug_log: bool = false                   # 调试开关：输出候选行动与评分
+var debug_paused := false                     # 调试菜单：暂停 AI 驱动（set_process(false)）
 
 var _evaluator: AIEvaluator = null
 var _accum := 0.0
@@ -29,6 +30,25 @@ func setup(tm: TurnManager, player_idx: int, difficulty_: String, interval: floa
 	difficulty = difficulty_
 	action_interval = maxf(0.0, interval)
 	_evaluator = AIEvaluator.new(difficulty)
+
+
+## 调试菜单：暂停/继续 AI 行动（只切 _process，不改 AI 逻辑）
+func debug_set_paused(p: bool) -> void:
+	debug_paused = p
+	set_process(not p)
+
+
+func is_paused() -> bool:
+	return debug_paused
+
+
+## 调试菜单：切换难度（仅接受 easy/normal/hard）
+func debug_set_difficulty(d: String) -> void:
+	var dd := d.to_lower()
+	if dd != "easy" and dd != "normal" and dd != "hard":
+		return
+	difficulty = dd
+	_evaluator = AIEvaluator.new(dd)
 
 
 func _process(delta: float) -> void:

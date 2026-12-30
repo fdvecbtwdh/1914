@@ -61,12 +61,12 @@ func _build_ui() -> void:
 	margin.add_child(box)
 
 	var title := Label.new()
-	title.text = "对局复盘"
+	title.text = tr("对局复盘")
 	title.add_theme_font_size_override("font_size", 20)
 	box.add_child(title)
 
 	_title_label = Label.new()
-	_title_label.text = "开局局面"
+	_title_label.text = tr("开局局面")
 	_title_label.add_theme_font_size_override("font_size", 13)
 	_title_label.add_theme_color_override("font_color", Color(0.6, 0.8, 1.0))
 	box.add_child(_title_label)
@@ -82,7 +82,7 @@ func _build_ui() -> void:
 	box.add_child(btn_row)
 
 	var back_btn := Button.new()
-	back_btn.text = "返回结算"
+	back_btn.text = tr("返回结算")
 	back_btn.custom_minimum_size = Vector2(120, 38)
 	back_btn.pressed.connect(func():
 		var menu := ResultMenu.show_result(get_parent(), _replay, _viewer_idx, _named_players, ReplayApi.DEFAULT_BASE_URL)
@@ -92,7 +92,7 @@ func _build_ui() -> void:
 	btn_row.add_child(back_btn)
 
 	var exit_btn := Button.new()
-	exit_btn.text = "退出复盘"
+	exit_btn.text = tr("退出复盘")
 	exit_btn.custom_minimum_size = Vector2(120, 38)
 	exit_btn.pressed.connect(func():
 		NetworkManager.leave()
@@ -102,7 +102,7 @@ func _build_ui() -> void:
 
 	_populate_tree()
 	# 默认显示开局局面
-	_show_snapshot(0, "开局局面")
+	_show_snapshot(0, tr("开局局面"))
 
 
 func _populate_tree() -> void:
@@ -112,7 +112,7 @@ func _populate_tree() -> void:
 	for g in groups:
 		var turn_item := _tree.create_item(hidden_root)
 		turn_item.set_text(0, str(g["label"]))
-		turn_item.set_metadata(0, {"snapshot_idx": int(g["snapshot_idx"]), "label": "第%d回合 · 开局" % int(g["turn"])})
+		turn_item.set_metadata(0, {"snapshot_idx": int(g["snapshot_idx"]), "label": tr("第%d回合 · 开局") % int(g["turn"])})
 		for ph in g["phases"]:
 			var ph_item := _tree.create_item(turn_item)
 			ph_item.set_text(0, "├ " + str(ph["label"]))

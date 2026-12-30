@@ -29,12 +29,12 @@ func submit_action(action: Dictionary) -> void:
 
 	# 只允许当前活跃玩家操作
 	if player_idx != battle_state.active_player_index:
-		action_failed.emit("不是你的回合")
+		action_failed.emit(tr("不是你的回合"))
 		return
 
 	# 阶段强制检查 — 只对已知操作类型检查当前阶段是否允许
 	if _is_known_type(action_type) and not _phase_allows(battle_state.phase, action_type):
-		action_failed.emit("当前阶段不允许此操作")
+		action_failed.emit(tr("当前阶段不允许此操作"))
 		return
 
 	var new_state: BattleState = null
@@ -60,7 +60,7 @@ func submit_action(action: Dictionary) -> void:
 		"skip_phase":
 			new_state = _skip_phase(battle_state)
 		_:
-			action_failed.emit("未知操作类型: " + action_type)
+			action_failed.emit(tr("未知操作类型: %s") % action_type)
 			return
 
 	if new_state == null:
@@ -113,6 +113,24 @@ func _is_known_type(action_type: String) -> bool:
 
 func get_state() -> BattleState:
 	return battle_state
+
+
+## 调试专用：直接替换局面并广播状态信号（游戏逻辑不走 submit_action 校验链）。
+## 绝不发 action_applied —— 该信号会被 GameManager 用来录录像快照、联网转发指令并核对指纹，
+## 调试改动没有对端指令，发出去会让对端收到未知/非法 action 或导致两端状态分叉。
+func debug_apply_state(new_state: BattleState, emit_game_over: bool = true) -> void:
+	if new_state == null:
+		battle_state = null
+		state_changed.emit(null)
+		return
+	# 只在「未结束 → 已结束」的跃迁时发 game_over：
+	# GameManager 收到 game_over 会弹结算菜单并上传录像，没有幂等保护，
+	# 重复发会叠出第二个结算菜单 + 再上传一份空录像。
+	var was_over := battle_state != null and battle_state.winner != -1
+	battle_state = new_state
+	_emit_all()
+	if emit_game_over and not was_over and battle_state.winner != -1:
+		game_over.emit(battle_state.winner)
 
 
 func _emit_all() -> void:

@@ -61,7 +61,7 @@ func _process(_delta: float) -> void:
 	_poll_udp()
 	_poll_relay()
 	if mode == Mode.JOINING and Time.get_ticks_msec() > _join_deadline_ms:
-		leave("加入超时，对方未响应")
+		leave(tr("加入超时，对方未响应"))
 
 
 # ═══════════════ ENet 局域网 ═══════════════
@@ -72,7 +72,7 @@ func host_game(port: int = DEFAULT_PORT) -> Error:
 	var peer := ENetMultiplayerPeer.new()
 	var err := peer.create_server(port, 1)  # 仅允许 1 名对手，防覆盖 _client_peer_id
 	if err != OK:
-		_emit_status("创建主机失败（端口 %d 被占用？）" % port)
+		_emit_status(tr("创建主机失败（端口 %d 被占用？）") % port)
 		return err
 	get_multiplayer().multiplayer_peer = peer
 	mode = Mode.HOSTING
@@ -81,7 +81,7 @@ func host_game(port: int = DEFAULT_PORT) -> Error:
 	_local_scene_ready = false
 	_remote_scene_ready = false
 	_start_udp_responder()
-	_emit_status("主机已创建，等待玩家加入…（端口 %d）" % port)
+	_emit_status(tr("主机已创建，等待玩家加入…（端口 %d）") % port)
 	return OK
 
 
@@ -91,7 +91,7 @@ func join_game(ip: String, port: int = DEFAULT_PORT) -> void:
 	var peer := ENetMultiplayerPeer.new()
 	var err := peer.create_client(ip, port)
 	if err != OK:
-		_emit_status("连接失败：%s" % ip)
+		_emit_status(tr("连接失败：%s") % ip)
 		return
 	get_multiplayer().multiplayer_peer = peer
 	mode = Mode.JOINING
@@ -100,7 +100,7 @@ func join_game(ip: String, port: int = DEFAULT_PORT) -> void:
 	_local_scene_ready = false
 	_remote_scene_ready = false
 	_join_deadline_ms = Time.get_ticks_msec() + JOIN_TIMEOUT_MS
-	_emit_status("正在连接 %s:%d …" % [ip, port])
+	_emit_status(tr("正在连接 %s:%d …") % [ip, port])
 
 
 ## GameManager 场景接线完成后调用；双方都就绪才发开局包
@@ -202,7 +202,7 @@ func _on_peer_connected(id: int) -> void:
 	if mode == Mode.HOSTING:
 		_client_peer_id = id
 		_stop_udp()  # 有人加入即停发现应答
-		_emit_status("玩家已连接！")
+		_emit_status(tr("玩家已连接！"))
 		opponent_joined.emit()
 		if _local_scene_ready and _remote_scene_ready:
 			_send_start()
@@ -212,25 +212,25 @@ func _on_peer_disconnected(_id: int) -> void:
 	if mode != Mode.IDLE:
 		opponent_left = true
 		opponent_disconnected.emit()
-		_emit_status("对手已离开")
+		_emit_status(tr("对手已离开"))
 		# 注意：此处不立即 reset/close —— Android 上对局中断开时立刻销毁
 		# ENet peer 会触发渲染线程段错误；保持连接对象，由回菜单/退出时统一 reset
 
 
 func _on_connected_to_server() -> void:
-	_emit_status("已连接！等待开局…")
+	_emit_status(tr("已连接！等待开局…"))
 	connected_ok.emit()
 
 
 func _on_connection_failed() -> void:
-	_emit_status("连接失败")
+	_emit_status(tr("连接失败"))
 	reset()
 
 
 func _on_server_disconnected() -> void:
 	opponent_left = true
 	opponent_disconnected.emit()
-	_emit_status("与主机断开")
+	_emit_status(tr("与主机断开"))
 	reset()
 
 
@@ -275,7 +275,7 @@ func _handle_remote_check(fingerprint: String) -> void:
 		return
 	var mine := GameLogic.state_fingerprint(tm.battle_state)
 	if mine != fingerprint:
-		var detail := "状态不同步！本地 %s vs 对端 %s（回合 %d）" % [mine, fingerprint, tm.battle_state.turn]
+		var detail := tr("状态不同步！本地 %s vs 对端 %s（回合 %d）") % [mine, fingerprint, tm.battle_state.turn]
 		printerr("[NetworkManager] " + detail)
 		sync_lost.emit(detail)
 
@@ -338,7 +338,7 @@ func _poll_udp() -> void:
 						known = true
 						break
 				if not known:
-					_found_hosts.append({"ip": ip, "name": "局域网主机 %s" % ip})
+					_found_hosts.append({"ip": ip, "name": tr("局域网主机 %s") % ip})
 					changed = true
 		if Time.get_ticks_msec() > _probe_deadline_ms:
 			_stop_discovery()
@@ -354,7 +354,7 @@ func start_discovery(timeout_sec: float = 3.0) -> void:
 	_udp_probe = PacketPeerUDP.new()
 	if _udp_probe.bind(0) != OK:
 		_udp_probe = null
-		_emit_status("发现服务启动失败")
+		_emit_status(tr("发现服务启动失败"))
 		return
 	_udp_probe.set_broadcast_enabled(true)
 	# 广播全网段 + 本机回环（后者保证同机测试可发现）
@@ -396,13 +396,13 @@ func _relay_begin(url: String, room: String, create: bool) -> void:
 	_relay_join_sent = false
 	var err := _relay_ws.connect_to_url(url)
 	if err != OK:
-		_emit_status("中继连接失败：%s" % url)
+		_emit_status(tr("中继连接失败：%s") % url)
 		_close_relay()
 		return
 	mode = Mode.JOINING if not create else Mode.HOSTING
 	is_network_game = true
 	_join_deadline_ms = Time.get_ticks_msec() + JOIN_TIMEOUT_MS + 5000
-	_emit_status("连接中继服务器…（房间 %s）" % room)
+	_emit_status(tr("连接中继服务器…（房间 %s）") % room)
 
 
 func _poll_relay() -> void:
@@ -422,7 +422,7 @@ func _poll_relay() -> void:
 			if _relay_joined:
 				opponent_left = true
 			opponent_disconnected.emit()
-			_emit_status("中继连接已关闭")
+			_emit_status(tr("中继连接已关闭"))
 			reset()
 
 
@@ -445,7 +445,7 @@ func _relay_on_json(m) -> void:
 			_relay_joined = true
 			is_network_game = true
 			relay_room_joined.emit()
-			_emit_status("中继房间就绪，等待双方场景加载…")
+			_emit_status(tr("中继房间就绪，等待双方场景加载…"))
 			# 场景先于入房就绪的情况：入房后补发 ready
 			if mode == Mode.JOINING and _local_scene_ready:
 				_relay_send({"t": "ready"})
@@ -462,10 +462,10 @@ func _relay_on_json(m) -> void:
 		"peer_left":
 			opponent_left = true
 			opponent_disconnected.emit()
-			_emit_status("对手已离开")
+			_emit_status(tr("对手已离开"))
 			reset()
 		"error":
-			_emit_status("中继错误：" + str(m.get("msg", "")))
+			_emit_status(tr("中继错误：%s") % str(m.get("msg", "")))
 			reset()
 
 

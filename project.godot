@@ -11,15 +11,21 @@ config_version=5
 [application]
 
 config/name="1914"
+config/version="0.1.0"
 run/main_scene="res://scenes/main_menu.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.png"
 
 [autoload]
 
+I18n="*res://scripts/i18n/i18n.gd"
+Settings="*res://scripts/settings/settings.gd"
+Keybinds="*res://scripts/settings/keybinds.gd"
 GameManager="*res://scripts/autoload/game_manager.gd"
 CardDataLoader="*res://scripts/core/card_data.gd"
 NetworkManager="*res://scripts/network/network_manager.gd"
+UpdateChecker="*res://scripts/update/update_checker.gd"
+DebugMenu="*res://scripts/debug/debug_menu.gd"
 
 [display]
 

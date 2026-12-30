@@ -1,0 +1,517 @@
+{
+  "british_aid_convoy": {
+    "name": "British Armored Aid to Russia",
+    "effect_text": "Add 6 Rolls-Royce Armoured Car 1914 to the rear line, your hand, and the shop, with all their card stats -1.",
+    "flavor_text": "1914.fun community card"
+  },
+  "defend_skies": {
+    "name": "Defend the Skies",
+    "effect_text": "Send 2 British fighters to the rear line as support, then end this turn.",
+    "flavor_text": "1914.fun community card"
+  },
+  "fra_aa_network": {
+    "name": "AA Network",
+    "effect_text": "Give all friendly infantry AA 1.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "fra_breakthrough_encircle": {
+    "name": "Breakthrough and Encircle",
+    "effect_text": "Target an enemy unit and a friendly unit; they fight until one leaves the field.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "fra_charge": {
+    "name": "Charge",
+    "effect_text": "This turn, all friendly units have action cost -1 and lose suppression.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "fra_colonial_empire": {
+    "name": "Colonial Empire",
+    "effect_text": "Randomly add 2 French Foreign Legion infantry to the support line and the front line.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "fra_concentrated_fire": {
+    "name": "Concentrated Fire",
+    "effect_text": "This turn, each time an artillery unit attacks, the next gun to attack deals +1 damage.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "fra_conscription": {
+    "name": "Conscription",
+    "effect_text": "All units in the recruitment office gain +1 recruitment count; their economy cost is +4.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "fra_defense_in_depth": {
+    "name": "Defense in Depth",
+    "effect_text": "Make an enemy unit retreat. Randomly give a friendly unit +1 defense.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "fra_fog": {
+    "name": "Fog",
+    "effect_text": "Until the start of the friendly turn after next, both sides' vision is reduced to the minimum.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "fra_god_save_france": {
+    "name": "God Save France",
+    "effect_text": "Give friendly front line forts +2 durability.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "fra_intel_system": {
+    "name": "Intelligence System",
+    "effect_text": "Reveal the fog of war on one line for 2 turns.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "fra_m1913_scope": {
+    "name": "M1913 Telescopic Sight (US)",
+    "effect_text": "Give an infantry unit +2 AA.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "fra_petain": {
+    "name": "Pétain",
+    "effect_text": "All friendly units cannot move or attack. After 3 turns, remove this effect, give all friendly units +3/+3, and gain 50 economy for each friendly unit.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "fra_prewar_defense": {
+    "name": "Prewar Defense",
+    "effect_text": "Give all empty positions in the third line Suppressed for 2 turns.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "fra_radical_attrition": {
+    "name": "Radical Attrition",
+    "effect_text": "Choose one: give all friendly front line units +2 attack, or fully repair them.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "fra_rally": {
+    "name": "Rally",
+    "effect_text": "For the first 2 turns, gain 40 economy whenever a friendly unit enters the battlefield.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "fra_rotate_combat": {
+    "name": "Rotating Combat",
+    "effect_text": "All friendly infantry and tanks gain: when below 2 health, swap positions with a unit behind them; otherwise they cannot retreat.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "fra_solidify_line": {
+    "name": "Solidify the Line",
+    "effect_text": "Give 2 friendly units Guard.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "fra_sortie": {
+    "name": "Sortie",
+    "effect_text": "Target an air zone; suppress all air units in that zone.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "fra_strategic_bombing": {
+    "name": "Strategic Bombing",
+    "effect_text": "Deal 2 damage to enemy front line ground units and suppress them.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "fra_tripwire_mine": {
+    "name": "Tripwire Mine",
+    "effect_text": "Target a line that contains a friendly unit; all positions in that line gain: the first time an enemy enters the position, deal 4 damage to it.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "fra_war_propaganda": {
+    "name": "War Propaganda",
+    "effect_text": "Gain 100 economy; halve the gain for each time this has been used.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "ger_barrage": {
+    "name": "Barrage",
+    "effect_text": "Suppress all enemy front line ground units.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "ger_bloody_april": {
+    "name": "Bloody April",
+    "effect_text": "If you have at least 3 friendly air units, develop a German air unit and add it to the battlefield.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "ger_control_field": {
+    "name": "Control the Field",
+    "effect_text": "This turn, if you have destroyed at least 4 units, gain 300 economy.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "ger_coordinated_offensive": {
+    "name": "Coordinated Offensive",
+    "effect_text": "Deal damage to a unit equal to the number of friendly units.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "ger_focus_air_war": {
+    "name": "Focus on Air War",
+    "effect_text": "Spend 7 war points; develop 2 German air units and add them to the battlefield with Blitz.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "ger_focus_strike": {
+    "name": "Focused Strike",
+    "effect_text": "This turn, all friendly air units have +1 attack and action cost 0, and gain vision of enemy artillery to attack it first.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "ger_gas_offensive": {
+    "name": "Gas Offensive",
+    "effect_text": "Suppress all enemy front line ground units.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "ger_k_shell": {
+    "name": "K Shell",
+    "effect_text": "All friendly infantry gain: +1 attack against armored units.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "ger_long_range_support": {
+    "name": "Long-Range Artillery Support",
+    "effect_text": "Target an enemy line: at the start of the next turn, deal 1 damage to its fort, repeating for 3 turns.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "ger_moltke": {
+    "name": "Moltke",
+    "effect_text": "For 2 turns, friendly units have Blitz and action cost -1.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "ger_phosgene": {
+    "name": "Phosgene Attack",
+    "effect_text": "Deal 1 damage to all enemy front line units and reduce that line's control by 25.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "ger_race_to_sea": {
+    "name": "Race to the Sea",
+    "effect_text": "Randomly add 2 German 1-cost infantry to the front line.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "ger_severe_wound": {
+    "name": "Severe Wound",
+    "effect_text": "Give a unit 'cannot move or attack' for 2 turns.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "ger_storm_raid": {
+    "name": "Storm Raid",
+    "effect_text": "All friendly front line ground units fight an enemy front line ground unit; if it is destroyed, they enter that position.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "iron_cross": {
+    "name": "Iron Cross",
+    "effect_text": "Medal of honor (companion card).",
+    "flavor_text": "1914.fun community card"
+  },
+  "neu_rail_transport": {
+    "name": "Rail Transport",
+    "effect_text": "Give a unit in your hand +1/+1 and Response.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "neu_unified_dispatch": {
+    "name": "Unified Dispatch",
+    "effect_text": "You gain an additional command point slot; max command point slots +1.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "neu_wartime_economy": {
+    "name": "Wartime Economy",
+    "effect_text": "Each turn, gain 50 extra economy.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "a7v_main": {
+    "name": "A7V Main Battle",
+    "effect_text": "When this deals damage to an enemy unit, a random enemy unit retreats.",
+    "flavor_text": "1914.fun community card"
+  },
+  "a7v_transport": {
+    "name": "A7V-R Transport",
+    "effect_text": "When this enters a line, add 2 infantry to that line.",
+    "flavor_text": "1914.fun community card"
+  },
+  "artillery_01": {
+    "name": "Artillery Gun",
+    "flavor_text": "Long-range fire support."
+  },
+  "artillery_02": {
+    "name": "Heavy Artillery",
+    "flavor_text": "One thunderous report, and the earth shakes."
+  },
+  "aussie_armored_car": {
+    "name": "Australian No. 1 Armoured Car",
+    "effect_text": "Cannot attack. (The oil cost reduction effect depends on the oil cost system; postponed.)",
+    "flavor_text": "1914.fun community card"
+  },
+  "bavarian_reserve_16": {
+    "name": "16th Bavarian Reserve Regiment",
+    "effect_text": "When a friendly Austro-Hungarian unit is deployed, add an Iron Cross to your hand.",
+    "flavor_text": "1914.fun community card"
+  },
+  "big_bertha_420": {
+    "name": "Big Bertha 420mm Heavy Howitzer",
+    "effect_text": "Ignores forts.",
+    "flavor_text": "1914.fun community card"
+  },
+  "bomber_01": {
+    "name": "Bomber",
+    "flavor_text": "Destruction from the sky."
+  },
+  "bomber_02": {
+    "name": "Heavy Bomber",
+    "flavor_text": "Strategic bombing destroys everything."
+  },
+  "bussing_a5p": {
+    "name": "Büssing A5P Machine Gun Armoured Car",
+    "effect_text": "Deathrattle: Transform into German Infantry and gain +2/+1.",
+    "flavor_text": "1914.fun community card"
+  },
+  "cavalry_01": {
+    "name": "Cavalry",
+    "flavor_text": "The thunder of hooves shakes the battlefield."
+  },
+  "cavalry_02": {
+    "name": "Cossack Cavalry",
+    "flavor_text": "Swift as wind, fierce as fire."
+  },
+  "charron_1906": {
+    "name": "Charron 1906 Wheeled Armoured Car",
+    "effect_text": "Deploy: Suppress 1 enemy unit.",
+    "flavor_text": "1914.fun community card"
+  },
+  "charron_g10": {
+    "name": "Charron G10 Armoured Car",
+    "effect_text": "Deploy: All friendly units in play with Response gain +1/+2.",
+    "flavor_text": "1914.fun community card"
+  },
+  "charron_g10_m": {
+    "name": "Charron G10 M Armoured Car",
+    "effect_text": "This unit and adjacent friendly units deal +3 damage to suppressed enemy units.",
+    "flavor_text": "1914.fun community card"
+  },
+  "charron_m1905": {
+    "name": "Charron M1905 Armoured Car",
+    "effect_text": "Deploy: Develop a Charron G10 M Armoured Car with all card stats -1.",
+    "flavor_text": "1914.fun community card"
+  },
+  "ehrhardt_ev4": {
+    "name": "Ehrhardt EV/4 Armoured Car",
+    "effect_text": "When the enemy targets a guarded friendly unit, you gain 48 production cost.",
+    "flavor_text": "1914.fun community card"
+  },
+  "fighter_01": {
+    "name": "Fighter",
+    "flavor_text": "Air superiority is the key to victory."
+  },
+  "fighter_02": {
+    "name": "Reconnaissance Plane",
+    "flavor_text": "Gliding silently over the battlefield."
+  },
+  "fighter_03": {
+    "name": "Ace Pilot",
+    "flavor_text": "The legend of the Red Baron."
+  },
+  "fort_01": {
+    "name": "Fort",
+    "flavor_text": "Trenches and barbed wire nail the front line into the mud."
+  },
+  "fra_aa_gun": {
+    "name": "AA Gun",
+    "effect_text": "AA 2. Units adjacent to this unit have AA 1.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "fra_american_field_service": {
+    "name": "American Field Service",
+    "effect_text": "At the start of your turn, repair a random unit.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "fra_breget_19": {
+    "name": "Breguet 19 Reconnaissance Plane",
+    "effect_text": "While this unit is in play, the enemy support line loses its fog of war.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "fra_morane": {
+    "name": "Morane Fighter",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "fra_neiuport_ii": {
+    "name": "Nieuport II Fighter",
+    "effect_text": "Charge.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "fra_pathfinder_scouts": {
+    "name": "Pathfinder Scouts",
+    "effect_text": "Deploy: Keep a unit permanently visible.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "fra_reserve_infantry": {
+    "name": "French Reserve Infantry",
+    "effect_text": "Deploy: Swap positions with a friendly unit. +1 attack for each line advanced.",
+    "flavor_text": "Name and rarity were blank for this row in the source table; added based on stats."
+  },
+  "fra_saint_chamond": {
+    "name": "Saint-Chamond",
+    "effect_text": "Deploy: Suppress a random enemy front line ground unit.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "fra_spad": {
+    "name": "SPAD Fighter",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "fra_voisin_iii": {
+    "name": "Voisin III Reconnaissance Plane",
+    "effect_text": "When this unit attacks, reveal the fog of war in front of it for 2 turns.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "ger_bomber_1": {
+    "name": "Bomber 1",
+    "effect_text": "At the end of the turn, deal 1 damage to a unit.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "ger_ff_scout": {
+    "name": "FF Scout Plane",
+    "effect_text": "Deploy: Reveal an enemy unit.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "ger_flak": {
+    "name": "FLAK Anti-Aircraft Gun",
+    "effect_text": "AA 2.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "ger_fokker_dreidecker": {
+    "name": "Fokker Triplane",
+    "effect_text": "Charge. +1 damage to air units.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "ger_fokker_dvii": {
+    "name": "Fokker D.VII",
+    "effect_text": "Charge, Fury.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "ger_fokker_eindecker": {
+    "name": "Fokker Eindecker",
+    "effect_text": "Charge.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "ger_junkers_ji": {
+    "name": "Junkers J.I Attack Aircraft",
+    "effect_text": "Charge. This unit ignores Heavy Armor when attacking.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "ger_zeppelin_r_sk_iv": {
+    "name": "Zeppelin-Staaken RIV Heavy Bomber",
+    "effect_text": "Charge, Hold 1. After this unit attacks, it immediately destroys an enemy unit.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "gota_g2_proto": {
+    "name": "Gotha G.II Prototype",
+    "effect_text": "Deploy: Develop a Gotha G-series bomber.",
+    "flavor_text": "1914.fun community card"
+  },
+  "gota_g3": {
+    "name": "Gotha G.III",
+    "effect_text": "Deathrattle: Transform into Gotha G.IV.",
+    "flavor_text": "1914.fun community card"
+  },
+  "gota_g4": {
+    "name": "Gotha G.IV",
+    "effect_text": "When this unit attacks, the enemy loses 44 economy.",
+    "flavor_text": "1914.fun community card"
+  },
+  "infantry_01": {
+    "name": "Infantry",
+    "flavor_text": "Soldiers in the trenches."
+  },
+  "infantry_02": {
+    "name": "Guard Infantry",
+    "flavor_text": "Guarding the line, not a step back."
+  },
+  "infantry_03": {
+    "name": "Assault Infantry",
+    "flavor_text": "Orders received, ready to move out."
+  },
+  "infantry_regiment_8": {
+    "name": "8th Infantry Regiment",
+    "effect_text": "At the start of your turn, gain 3 defense."
+  },
+  "kaiser_wilhelm_cannon": {
+    "name": "Kaiser Wilhelm Gun (Paris Gun)",
+    "effect_text": "Once per turn, when this attacks an enemy ground unit, suppress it and make the enemy lose 54 production cost.",
+    "flavor_text": "1914.fun community card"
+  },
+  "kosmat_mortar_380": {
+    "name": "380mm Kosmat Mortar",
+    "effect_text": "Ignores forts; suppresses units in the 2 cells to the left and right of its attack target.",
+    "flavor_text": "1914.fun community card"
+  },
+  "minerva_1914": {
+    "name": "Belgian Minerva Armoured Car 1914",
+    "effect_text": "Deploy: Suppress a unit. Deathrattle: If the enemy's main nation is Germany, you lose 24 production cost.",
+    "flavor_text": "1914.fun community card"
+  },
+  "neu_engineer_regiment": {
+    "name": "Engineer Regiment",
+    "effect_text": "Demolition 1.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "neu_maintenance_company": {
+    "name": "Maintenance Company",
+    "effect_text": "At the start of your turn, repair the fort on this unit's line.",
+    "flavor_text": "Imported from infantry.xlsx"
+  },
+  "rolls_royce_1914": {
+    "name": "Rolls-Royce Armoured Car 1914",
+    "effect_text": "When this damages an enemy unit, reveal 1 enemy stealth unit and give it -1/-1.",
+    "flavor_text": "1914.fun community card"
+  },
+  "tank_01": {
+    "name": "Light Tank",
+    "flavor_text": "The steel behemoth first appears on the battlefield."
+  },
+  "tank_02": {
+    "name": "Armored Tank",
+    "flavor_text": "A moving fortress with repair capability."
+  },
+  "tank_03": {
+    "name": "Assault Tank",
+    "flavor_text": "Break through the lines and drive deep into enemy territory."
+  },
+  "test_infantry_01": {
+    "name": "Test Infantry",
+    "flavor_text": "The soldiers of the Great War step into the trenches."
+  },
+  "zeppelin_l11": {
+    "name": "Zeppelin L11 Airship (LZ 48)",
+    "effect_text": "Deploy: For each friendly Zeppelin in play, the enemy loses 25 economy (max 8 times).",
+    "flavor_text": "1914.fun community card"
+  },
+  "zeppelin_l2": {
+    "name": "Zeppelin L2 Airship (LZ 18)",
+    "effect_text": "Deathrattle: Produce a Zeppelin Airship.",
+    "flavor_text": "1914.fun community card"
+  },
+  "zeppelin_l30": {
+    "name": "Zeppelin L30 Airship (LZ 62)",
+    "effect_text": "When attacking, destroy a random enemy unit with production cost no more than 84.",
+    "flavor_text": "1914.fun community card"
+  },
+  "zeppelin_l4": {
+    "name": "Zeppelin L4 Airship (LZ 27)",
+    "effect_text": "Deathrattle: This unit in the shop transforms into Zeppelin L11 Airship (LZ 48).",
+    "flavor_text": "1914.fun community card"
+  },
+  "zeppelin_l44": {
+    "name": "Zeppelin L44 Airship (LZ 74)",
+    "effect_text": "The enemy can only attack this unit first (Taunt).",
+    "flavor_text": "1914.fun community card"
+  },
+  "zeppelin_l70": {
+    "name": "Zeppelin L70 Airship (LZ 112)",
+    "effect_text": "Cannot be attacked by fighters. When you lose a line, suppress all enemy units on that line and destroy this unit.",
+    "flavor_text": "1914.fun community card"
+  },
+  "zeppelin_lz3": {
+    "name": "Zeppelin LZ 3 Airship (Z1)",
+    "effect_text": "German bombers in the shop gain +1/+1.",
+    "flavor_text": "1914.fun community card"
+  },
+  "zeppelin_lz4": {
+    "name": "Zeppelin LZ 4 Airship",
+    "effect_text": "Deploy: Produce a Zeppelin Airship; Deathrattle: Gain 164 production cost.",
+    "flavor_text": "1914.fun community card"
+  },
+  "zeppelin_proto": {
+    "name": "Zeppelin Airship",
+    "effect_text": "The standard vessel of the German airship corps.",
+    "flavor_text": "1914.fun community card"
+  },
+  "zheffre_putilov_1916": {
+    "name": "Jeffery-Putilov 1916",
+    "effect_text": "When dealing damage, randomly gain +1/+1 or -1/-2.",
+    "flavor_text": "1914.fun community card"
+  }
+}

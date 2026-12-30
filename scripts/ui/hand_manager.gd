@@ -29,6 +29,7 @@ var _player_label: Label = null
 var _turn_label: Label = null
 var _pending_deploy_card: String = ""
 var _banner: Label = null
+var _hint_label: Label = null
 
 ## ── 表现层动画状态 ──
 var _prev_ui_state: BattleState = null   # 上一帧状态，用于资源/回合数字差值
@@ -80,14 +81,14 @@ func _build_ui() -> void:
 	var btn_x := vs.x - BTN_W - 12.0
 
 	_skip_btn = Button.new()
-	_skip_btn.text = "下一阶段 [Space]"
+	_skip_btn.text = tr("下一阶段 [%s]") % Keybinds.key_text("next_phase")
 	_skip_btn.position = Vector2(btn_x, 8)
 	_skip_btn.size.x = BTN_W
 	_skip_btn.pressed.connect(func(): skip_phase_pressed.emit())
 	add_child(_skip_btn)
 
 	_end_btn = Button.new()
-	_end_btn.text = "结束回合 [Enter]"
+	_end_btn.text = tr("结束回合 [%s]") % Keybinds.key_text("end_turn")
 	_end_btn.position = Vector2(btn_x, 44)
 	_end_btn.size.x = BTN_W
 	_end_btn.pressed.connect(func(): end_turn_pressed.emit())
@@ -95,7 +96,7 @@ func _build_ui() -> void:
 
 	# ── 取消部署（触屏设备的显式取消路径；选中卡牌时才显示） ──
 	_cancel_btn = Button.new()
-	_cancel_btn.text = "取消部署"
+	_cancel_btn.text = tr("取消部署")
 	_cancel_btn.position = Vector2(btn_x, 80)
 	_cancel_btn.size.x = BTN_W
 	_cancel_btn.visible = false
@@ -111,13 +112,13 @@ func _build_ui() -> void:
 	_banner.add_theme_font_size_override("font_size", 16)
 	add_child(_banner)
 
-	# ── 操作提示（按平台显示对应方式） ──
-	var hint := Label.new()
-	hint.text = _input_hint_text()
-	hint.position = Vector2(10, vs.y - 38)
-	hint.add_theme_font_size_override("font_size", 10)
-	hint.add_theme_color_override("font_color", Color(0.5, 0.5, 0.5, 1.0))
-	add_child(hint)
+	# ── 操作提示（按平台显示对应方式；可在设置里关闭） ──
+	_hint_label = Label.new()
+	_hint_label.text = _input_hint_text()
+	_hint_label.position = Vector2(10, vs.y - 38)
+	_hint_label.add_theme_font_size_override("font_size", 10)
+	_hint_label.add_theme_color_override("font_color", Color(0.5, 0.5, 0.5, 1.0))
+	add_child(_hint_label)
 
 	# ── 底部偏右：资源（给左下棋手标记留空间） ──
 	var res_y := vs.y - 30.0
@@ -125,6 +126,7 @@ func _build_ui() -> void:
 	_g_label = _make_resource_label(Vector2(res_x, res_y), "G: 0")
 	_k_label = _make_resource_label(Vector2(res_x + 110, res_y), "K: 0")
 	_z_label = _make_resource_label(Vector2(res_x + 220, res_y), "Z: 0")
+	_apply_hint_visibility()
 
 
 func _make_resource_label(pos: Vector2, text: String) -> Label:
@@ -140,8 +142,19 @@ func _make_resource_label(pos: Vector2, text: String) -> Label:
 func _input_hint_text() -> String:
 	match DisplayServer.get_name():
 		"Android", "iOS", "Web":
-			return "点按卡牌选择  点棋盘格部署  再点已选卡取消"
-	return "1-5 选卡  Space 下一阶段  Enter 结束回合  Esc 取消"
+			return tr("点按卡牌选择  点棋盘格部署  再点已选卡取消")
+	return tr("%s 选卡  %s 下一阶段  %s 结束回合  %s 取消") % [
+		Keybinds.key_text("select_card_1"),
+		Keybinds.key_text("next_phase"),
+		Keybinds.key_text("end_turn"),
+		Keybinds.key_text("cancel"),
+	]
+
+
+func _apply_hint_visibility() -> void:
+	if _hint_label == null or not is_instance_valid(_hint_label):
+		return
+	_hint_label.visible = bool(Settings.get_value("show_key_hints"))
 
 
 func _on_state_changed(new_state: BattleState) -> void:
@@ -171,29 +184,29 @@ func _update_turn_ui(state: BattleState, _prev: BattleState = null) -> void:
 	var controls := true
 	var kind := "info"
 	if state.winner != -1:
-		text = "玩家 %d 获胜！" % (state.winner + 1)
+		text = tr("玩家 %d 获胜！") % (state.winner + 1)
 		color = Color(1.0, 0.85, 0.2)
 		controls = false
 		kind = "win"
 	elif NetworkManager.opponent_left:
-		text = "对手已断线，本局无效"
+		text = tr("对手已断线，本局无效")
 		color = Color(1.0, 0.4, 0.4)
 		controls = false
 		kind = "error"
 	elif GameManager.ai_player_idx >= 0 and state.active_player_index == GameManager.ai_player_idx:
-		var diff_name: String = {"easy": "简单", "normal": "普通", "hard": "困难"}.get(GameManager.ai_difficulty, GameManager.ai_difficulty)
-		text = "AI 行动中（%s）…" % diff_name
+		var diff_name: String = {"easy": tr("简单"), "normal": tr("普通"), "hard": tr("困难")}.get(GameManager.ai_difficulty, GameManager.ai_difficulty)
+		text = tr("AI 行动中（%s）…") % diff_name
 		color = Color(0.95, 0.75, 0.4)
 		controls = false
 		kind = "ai"
 	else:
 		var local := NetworkManager.local_player_idx if NetworkManager.is_network_game else state.active_player_index
 		if state.active_player_index == local:
-			text = "轮到你行动"
+			text = tr("轮到你行动")
 			color = Color(0.4, 1.0, 0.5)
 			kind = "you"
 		else:
-			text = "等待对手行动…"
+			text = tr("等待对手行动…")
 			color = Color(0.7, 0.7, 0.7)
 	_banner.text = text
 	_banner.add_theme_color_override("font_color", color)
@@ -242,9 +255,9 @@ func _on_action_applied(action: Dictionary) -> void:
 		return
 	var card_id := str(action.get("card_id", ""))
 	var card_data: Resource = CardDataLoader.cards.get(card_id)
-	var card_name := str(card_data.card_name) if card_data != null else card_id
+	var card_name := I18n.card_name(card_id) if card_data != null else card_id
 	var vs := _get_viewport()
-	UiAnim.float_text(self, "指令 · %s" % card_name, Vector2(vs.x * 0.5 - 46.0, 44.0),
+	UiAnim.float_text(self, tr("指令 · %s") % card_name, Vector2(vs.x * 0.5 - 46.0, 44.0),
 		Color(1.0, 0.86, 0.42), 16, 28.0, 0.9)
 	if _banner != null and is_instance_valid(_banner):
 		UiAnim.pop(_banner, 1.18, 0.3)
@@ -252,7 +265,7 @@ func _on_action_applied(action: Dictionary) -> void:
 
 func _on_game_over(winner: int) -> void:
 	if _banner != null:
-		_banner.text = "玩家 %d 获胜！" % (winner + 1)
+		_banner.text = tr("玩家 %d 获胜！") % (winner + 1)
 		_banner.add_theme_color_override("font_color", Color(1.0, 0.85, 0.2))
 		_banner_text = _banner.text
 		UiAnim.pop(_banner, 1.4, 0.5)
@@ -268,9 +281,9 @@ func _set_controls_enabled(enabled: bool) -> void:
 
 
 func _update_info(state: BattleState, prev: BattleState = null) -> void:
-	_turn_label.text = "回合 %d" % state.turn
-	_player_label.text = "玩家 %d" % (state.active_player_index + 1)
-	_phase_label.text = "阶段: %s" % state.phase
+	_turn_label.text = tr("回合 %d") % state.turn
+	_player_label.text = tr("玩家 %d") % (state.active_player_index + 1)
+	_phase_label.text = tr("阶段: %s") % state.phase
 	if prev == null:
 		return
 	# 数值变化时弹一下：回合数/行动方/阶段
@@ -325,7 +338,7 @@ func _render_purchase_zone(state: BattleState, prev: BattleState = null) -> void
 	if prev != null:
 		prev_ids = prev.players[prev.active_player_index].purchase_zone
 	var title := Label.new()
-	title.text = "— 待购买区 —"
+	title.text = tr("— 待购买区 —")
 	title.position = Vector2(px, py)
 	title.add_theme_font_size_override("font_size", 12)
 	add_child(title)
@@ -339,13 +352,13 @@ func _render_purchase_zone(state: BattleState, prev: BattleState = null) -> void
 		var btn := Button.new()
 		# 6.2 稀有度标识 + 每回合购买上限（银3/金2）达到时置灰
 		var rarity_tag := _rarity_tag(str(card_data.rarity))
-		btn.text = "[%d]%s %s (G:%d)" % [idx, rarity_tag, card_data.card_name, card_data.cost_g]
+		btn.text = "[%d]%s %s (G:%d)" % [idx, rarity_tag, I18n.card_name(card_id), card_data.cost_g]
 		var rarity := str(card_data.rarity)
 		var bought: int = int(player.purchases_this_turn.get(rarity, 0))
 		var limit: int = GameLogic.PURCHASE_LIMITS.get(rarity, 99)
 		if bought >= limit:
 			btn.disabled = true
-			btn.text += " 已达上限"
+			btn.text += " " + tr("已达上限")
 		var card_cost: int = card_data.cost_g
 		if player.resources["G"] < card_cost:
 			btn.disabled = true  # G 不足也置灰（原逻辑为静默点击无效）
@@ -363,10 +376,10 @@ func _render_purchase_zone(state: BattleState, prev: BattleState = null) -> void
 func _rarity_tag(rarity: String) -> String:
 	match rarity:
 		"silver":
-			return "[银]"
+			return tr("[银]")
 		"gold":
-			return "[金]"
-	return "[铜]"
+			return tr("[金]")
+	return tr("[铜]")
 
 
 func _render_hand(state: BattleState, prev: BattleState = null) -> void:
@@ -386,7 +399,7 @@ func _render_hand(state: BattleState, prev: BattleState = null) -> void:
 	if purchase_count > 0:
 		py += float(purchase_count) * (CARD_BTN_HEIGHT + 4.0) + 22.0 + 8.0
 	var title := Label.new()
-	title.text = "— 手牌 (%d/%d) —" % [player.hand.size(), player.hand_limit]
+	title.text = tr("— 手牌 (%d/%d) —") % [player.hand.size(), player.hand_limit]
 	title.position = Vector2(px, py)
 	title.add_theme_font_size_override("font_size", 12)
 	add_child(title)
@@ -402,26 +415,26 @@ func _render_hand(state: BattleState, prev: BattleState = null) -> void:
 		var is_order: bool = card_data.type == "order"
 		if is_order:
 			# 6A.1 指令卡：K 费标识，行动阶段 K 足够即可使用
-			btn.text = "[%d] ↯ %s (K:%d)" % [idx, card_data.card_name, card_data.cost_k]
+			btn.text = "[%d] ↯ %s (K:%d)" % [idx, I18n.card_name(card_id), card_data.cost_k]
 			var can_play: bool = state.phase == "action" and state.active_player_index == _ui_player_idx(state) and state.players[_ui_player_idx(state)].resources["K"] >= card_data.cost_k
 			if not can_play:
 				btn.disabled = true
-				btn.tooltip_text = "行动阶段且指挥点 K 足够时才能使用"
+				btn.tooltip_text = tr("行动阶段且指挥点 K 足够时才能使用")
 			else:
-				btn.tooltip_text = str(card_data.effect_text)
+				btn.tooltip_text = I18n.card_effect(card_id)
 			btn.pressed.connect(_make_order_handler(card_id))
 		else:
-			btn.text = "[%d] %s (Z:%d) %d/%d" % [idx, card_data.card_name, card_data.cost_z, card_data.attack, card_data.defense]
+			btn.text = "[%d] %s (Z:%d) %d/%d" % [idx, I18n.card_name(card_id), card_data.cost_z, card_data.attack, card_data.defense]
 			# 4.3 部署就绪标识：部署阶段基于引擎判定显示可/不可部署及原因
 			if in_deploy_phase:
 				var verdict: Dictionary = GameLogic.can_deploy(state, state.active_player_index, card_id)
 				if bool(verdict.get("ok", false)):
 					btn.text = "✓ " + btn.text
-					btn.tooltip_text = "本回合可以部署"
+					btn.tooltip_text = tr("本回合可以部署")
 				else:
 					btn.text = "✗ " + btn.text
 					btn.disabled = true
-					btn.tooltip_text = str(verdict.get("reason", "本回合不能部署"))
+					btn.tooltip_text = str(verdict.get("reason", tr("本回合不能部署")))
 			btn.pressed.connect(_make_deploy_handler(card_id))
 		btn.position = Vector2(px, py)
 		btn.size.x = 190.0
@@ -535,26 +548,35 @@ func _update_deploy_button_styles() -> void:
 func _input(event: InputEvent) -> void:
 	if not (event is InputEventKey) or not event.pressed:
 		return
+	if event.echo:
+		return
+	# 有输入框持有焦点（调试菜单命令框 / 给卡输入框 等）时不响应游戏快捷键，
+	# 否则在框里打字（空格 / 回车 / 1-5）会误触发 跳过阶段 / 结束回合 / 购买。
+	var focus_owner := get_viewport().gui_get_focus_owner() if get_viewport() != null else null
+	if focus_owner is LineEdit or focus_owner is TextEdit:
+		return
 	var state := turn_manager.get_state() if turn_manager else null
 	if state == null:
 		return
 
-	match event.keycode:
-		KEY_SPACE:
-			skip_phase_pressed.emit()
-			get_viewport().set_input_as_handled()
-		KEY_ENTER, KEY_KP_ENTER:
-			end_turn_pressed.emit()
-			get_viewport().set_input_as_handled()
-		KEY_ESCAPE:
-			cancel_deploy()
-			get_viewport().set_input_as_handled()
-		KEY_1, KEY_2, KEY_3, KEY_4, KEY_5:
-			_handle_number_key(event.keycode, state)
+	if InputMap.has_action("next_phase") and event.is_action_pressed("next_phase"):
+		skip_phase_pressed.emit()
+		get_viewport().set_input_as_handled()
+	elif InputMap.has_action("end_turn") and event.is_action_pressed("end_turn"):
+		end_turn_pressed.emit()
+		get_viewport().set_input_as_handled()
+	elif InputMap.has_action("cancel") and event.is_action_pressed("cancel"):
+		cancel_deploy()
+		get_viewport().set_input_as_handled()
+	else:
+		for i in range(5):
+			var action := "select_card_%d" % (i + 1)
+			if InputMap.has_action(action) and event.is_action_pressed(action):
+				_handle_number_key(i, state)
+				break
 
 
-func _handle_number_key(keycode: int, state: BattleState) -> void:
-	var idx: int = keycode - KEY_1  # 0-based index
+func _handle_number_key(idx: int, state: BattleState) -> void:
 	match state.phase:
 		"purchase":
 			if idx < _purchase_order.size():
@@ -568,7 +590,7 @@ func _clear_dynamic_ui() -> void:
 	for i in range(get_child_count() - 1, -1, -1):
 		var child := get_child(i)
 		if child is Button:
-			if child == _end_btn or child == _skip_btn:
+			if child == _end_btn or child == _skip_btn or child == _cancel_btn:
 				continue
 			child.queue_free()
 		elif child is Label and "—" in child.text:

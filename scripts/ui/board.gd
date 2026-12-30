@@ -37,6 +37,9 @@ var _front_labels: Array[Label] = []
 ## 复盘模式：无迷雾，全图局面公开显示（结算后复盘界面用）
 var review_mode := false
 
+## 调试：迷雾全开（所有格/单位可见，但不改 review_mode）
+var reveal_all := false
+
 ## ── 表现层动画状态（不改动任何游戏数据，只做视觉补间）──
 const ANIM_MOVE_DUR: float = 0.26      # 单位滑行时长
 const ANIM_ATTACK_LUNGE: float = 14.0  # 攻击突进位移
@@ -110,7 +113,7 @@ func _create_board() -> void:
 func _create_markers() -> void:
 	# P1 标记 — 棋盘左上角外侧
 	_p1_marker = Label.new()
-	_p1_marker.text = "▲ 玩家 1"
+	_p1_marker.text = tr("▲ 玩家 1")
 	_p1_marker.add_theme_font_size_override("font_size", 13)
 	_p1_marker.add_theme_color_override("font_color", Color(0.4, 0.65, 1.0, 1.0))
 	_p1_marker.position = Vector2(_grid_offset.x, _grid_offset.y - 22)
@@ -118,7 +121,7 @@ func _create_markers() -> void:
 
 	# P2 标记 — 棋盘左下角外侧
 	_p2_marker = Label.new()
-	_p2_marker.text = "▼ 玩家 2"
+	_p2_marker.text = tr("▼ 玩家 2")
 	_p2_marker.add_theme_font_size_override("font_size", 13)
 	_p2_marker.add_theme_color_override("font_color", Color(1.0, 0.5, 0.5, 1.0))
 	var bottom_y := _grid_offset.y + GRID_SIZE * SLOT_SPACING.y + 6
@@ -158,14 +161,14 @@ func _update_markers(active_idx: int) -> void:
 		return
 	if active_idx == 0:
 		_p1_marker.add_theme_color_override("font_color", Color(0.3, 1.0, 0.3, 1.0))  # 绿色 = 当前回合
-		_p1_marker.text = "▲ 玩家 1 ◀"
+		_p1_marker.text = tr("▲ 玩家 1 ◀")
 		_p2_marker.add_theme_color_override("font_color", Color(1.0, 0.5, 0.5, 1.0))
-		_p2_marker.text = "▼ 玩家 2"
+		_p2_marker.text = tr("▼ 玩家 2")
 	else:
 		_p2_marker.add_theme_color_override("font_color", Color(0.3, 1.0, 0.3, 1.0))
-		_p2_marker.text = "▼ 玩家 2 ◀"
+		_p2_marker.text = tr("▼ 玩家 2 ◀")
 		_p1_marker.add_theme_color_override("font_color", Color(0.4, 0.65, 1.0, 1.0))
-		_p1_marker.text = "▲ 玩家 1"
+		_p1_marker.text = tr("▲ 玩家 1")
 
 
 func _clear_unit_displays() -> void:
@@ -225,7 +228,7 @@ func _cell_pos(row: int, col: int, is_air: bool) -> Vector2:
 
 ## 当前视角该格是否可见（动画不得泄露迷雾中的信息）
 func _cell_visible(state: BattleState, row: int, col: int) -> bool:
-	if state == null or review_mode:
+	if state == null or review_mode or reveal_all:
 		return true
 	if _visible_state != state:
 		_visible_state = state
@@ -237,27 +240,27 @@ func _cell_visible(state: BattleState, row: int, col: int) -> bool:
 func _update_unit_tags(display: Control, unit: BattleState.UnitData) -> void:
 	var tags: Array[String] = []
 	if unit.suppressed:
-		tags.append("压")  # 6A 被压制：下个拥有者回合无法移动和攻击
+		tags.append(tr("压"))  # 6A 被压制：下个拥有者回合无法移动和攻击
 	if unit.firm_level > 0:
-		tags.append("坚%d" % unit.firm_level)
+		tags.append(tr("坚%d") % unit.firm_level)
 	if unit.patrolling:
-		tags.append("巡")
+		tags.append(tr("巡"))
 	if unit.is_guarded:
-		tags.append("护")
+		tags.append(tr("护"))
 	if unit.abilities.has("防空"):
-		tags.append("空")
+		tags.append(tr("空"))
 	if unit.supply_level > 0:
-		tags.append("补")
+		tags.append(tr("补"))
 	if unit.abilities.has("突击"):
-		tags.append("突")
+		tags.append(tr("突"))
 	if unit.abilities.has("冲锋"):
-		tags.append("锋")
+		tags.append(tr("锋"))
 	if unit.abilities.has("收缴"):
-		tags.append("缴")
+		tags.append(tr("缴"))
 	if unit.stealthed and unit.revealed:
-		tags.append("潜")
+		tags.append(tr("潜"))
 	if unit.has_acted:
-		tags.append("已动")
+		tags.append(tr("已动"))
 	if tags.is_empty():
 		return
 	var tag_label := Label.new()
@@ -287,6 +290,20 @@ func render_review_state(state: BattleState) -> void:
 	_on_state_changed(state)
 
 
+## 调试：切换迷雾全开。只更新可见性，不触发整套 _on_state_changed 重渲染（避免打断动画）
+func debug_set_reveal_all(on: bool) -> void:
+	reveal_all = on
+	_visible_state = null
+	_visible_cells_cache = {}
+	var st: BattleState = null
+	if turn_manager != null:
+		st = turn_manager.battle_state
+	if st == null:
+		st = _rendered_state
+	if st != null:
+		_update_visibility(st)
+
+
 ## Phase 3: 迷雾可见性计算（引擎纯函数）+ 格子级迷雾渲染（4.1）
 func _update_visibility(state: BattleState) -> void:
 	if state == null:
@@ -302,6 +319,21 @@ func _update_visibility(state: BattleState) -> void:
 			var disp: CardDisplay = _unit_displays[key2]
 			if is_instance_valid(disp):
 				disp.set_visible_to_enemy(true, false, false)
+		return
+	if reveal_all:
+		# 调试：迷雾全开。隐藏全部雾块，所有单位（含空域 / 潜行 / 未揭示）一律完整显示。
+		# 注意：己方单位也要按「可见且不参与潜行隐藏」处理——否则带潜行的己方单位
+		# （如 fighter_02）会被 set_visible_to_enemy 里的潜行规则 hide() 掉。
+		for rk in _fog_rects:
+			var rrect: ColorRect = _fog_rects[rk]
+			if is_instance_valid(rrect):
+				rrect.visible = false
+		for rd_key in _unit_displays:
+			var rdisp: CardDisplay = _unit_displays[rd_key]
+			if not is_instance_valid(rdisp):
+				continue
+			rdisp.show()
+			rdisp.set_visible_to_enemy(true, false, false)
 		return
 	var visible_cells := GameLogic.compute_visible_cells(state, viewer_idx)
 	# 1. 更新每个敌方单位（两层）的显示（潜行规则不变）
@@ -620,6 +652,8 @@ func _clear_anim_nodes() -> void:
 func _on_action_applied(action: Dictionary) -> void:
 	if review_mode:
 		return
+	if not Settings.get_value("battle_animations"):
+		return
 	var prev := _prev_state
 	if turn_manager == null:
 		return
@@ -733,7 +767,7 @@ func _anim_attack(prev: BattleState, cur: BattleState, action: Dictionary) -> vo
 		# 3. 击毁：留一张灰化残影缩退消失
 		if tgt_cur == null and tgt_prev != null:
 			_spawn_death_ghost(tgt_prev, prev, hit_pos, tgt_air)
-			UiAnim.float_text(self, "击破", hit_pos + Vector2(16, 30),
+			UiAnim.float_text(self, tr("击破"), hit_pos + Vector2(16, 30),
 				Color(1.0, 0.85, 0.3), 16, 28.0, 0.8)
 	# 4. 反击：攻击方掉了防御
 	if atk_prev != null:
@@ -817,7 +851,7 @@ func _anim_build_fort(_prev: BattleState, cur: BattleState, action: Dictionary) 
 	if display == null or not is_instance_valid(display):
 		return
 	UiAnim.pop(display, 1.16, 0.22)
-	UiAnim.float_text(self, "坚守+1", _cell_pos(row, col, is_air) + Vector2(8, 30),
+	UiAnim.float_text(self, tr("坚守+1"), _cell_pos(row, col, is_air) + Vector2(8, 30),
 		Color(1.0, 0.92, 0.55), 14, 26.0, 0.7)
 
 

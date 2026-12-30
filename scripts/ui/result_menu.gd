@@ -60,23 +60,23 @@ func _build_ui() -> void:
 	var title := Label.new()
 	title.add_theme_font_size_override("font_size", 30)
 	if winner == -1:
-		title.text = "对局中止"
+		title.text = tr("对局中止")
 		title.add_theme_color_override("font_color", Color(0.8, 0.8, 0.8))
 	elif _named_players:
-		title.text = "玩家 %d 获胜！" % (winner + 1)
+		title.text = tr("玩家 %d 获胜！") % (winner + 1)
 		title.add_theme_color_override("font_color", Color(0.3, 1.0, 0.4))
 	elif winner == _viewer_idx:
-		title.text = "胜利！"
+		title.text = tr("胜利！")
 		title.add_theme_color_override("font_color", Color(0.3, 1.0, 0.4))
 	else:
-		title.text = "战败"
+		title.text = tr("战败")
 		title.add_theme_color_override("font_color", Color(1.0, 0.35, 0.35))
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(title)
 
 	var rounds: int = int(_replay.get("rounds", 0))
 	var sub := Label.new()
-	sub.text = ("历经 %d 个回合" % rounds) if winner != -1 else "对手已离开，本局不记成绩"
+	sub.text = (tr("历经 %d 个回合") % rounds) if winner != -1 else tr("对手已离开，本局不记成绩")
 	sub.add_theme_font_size_override("font_size", 14)
 	sub.add_theme_color_override("font_color", Color(0.7, 0.7, 0.7))
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -84,11 +84,11 @@ func _build_ui() -> void:
 
 	# ── 双方统计表 ──
 	var stats := ReplayStore.compute_stats(_replay)
-	var side_names := ["玩家 1", "玩家 2"]
+	var side_names := [tr("玩家 1"), tr("玩家 2")]
 	if not _named_players:
-		side_names = ["我方", "敌方"]
+		side_names = [tr("我方"), tr("敌方")]
 		if _viewer_idx == 1:
-			side_names = ["敌方", "我方"]
+			side_names = [tr("敌方"), tr("我方")]
 	var grid := GridContainer.new()
 	grid.columns = 3
 	grid.add_theme_constant_override("h_separation", 28)
@@ -96,12 +96,12 @@ func _build_ui() -> void:
 	box.add_child(grid)
 
 	_grid_row(grid, "", side_names[0], side_names[1], true)
-	_grid_row(grid, "部署单位", str(stats[0]["deployed"]), str(stats[1]["deployed"]))
-	_grid_row(grid, "击杀 / 损失", "%d / %d" % [stats[0]["kills"], stats[0]["losses"]], "%d / %d" % [stats[1]["kills"], stats[1]["losses"]])
-	_grid_row(grid, "购买卡牌", str(stats[0]["purchases"]), str(stats[1]["purchases"]))
-	_grid_row(grid, "花费经济 G", str(stats[0]["g_spent"]), str(stats[1]["g_spent"]))
-	_grid_row(grid, "消耗战争点 Z", str(stats[0]["z_spent"]), str(stats[1]["z_spent"]))
-	_grid_row(grid, "移动 / 攻击", "%d / %d" % [stats[0]["moves"], stats[0]["attacks"]], "%d / %d" % [stats[1]["moves"], stats[1]["attacks"]])
+	_grid_row(grid, tr("部署单位"), str(stats[0]["deployed"]), str(stats[1]["deployed"]))
+	_grid_row(grid, tr("击杀 / 损失"), "%d / %d" % [stats[0]["kills"], stats[0]["losses"]], "%d / %d" % [stats[1]["kills"], stats[1]["losses"]])
+	_grid_row(grid, tr("购买卡牌"), str(stats[0]["purchases"]), str(stats[1]["purchases"]))
+	_grid_row(grid, tr("花费经济 G"), str(stats[0]["g_spent"]), str(stats[1]["g_spent"]))
+	_grid_row(grid, tr("消耗战争点 Z"), str(stats[0]["z_spent"]), str(stats[1]["z_spent"]))
+	_grid_row(grid, tr("移动 / 攻击"), "%d / %d" % [stats[0]["moves"], stats[0]["attacks"]], "%d / %d" % [stats[1]["moves"], stats[1]["attacks"]])
 
 	# ── 最终战线占领度 ──
 	var snaps: Array = _replay.get("snapshots", [])
@@ -112,7 +112,7 @@ func _build_ui() -> void:
 			var parts: Array[String] = []
 			for v in front:
 				parts.append(str(int(v)))
-			fl.text = "最终战线占领度：  " + "   ".join(parts)
+			fl.text = tr("最终战线占领度：") + "  " + "   ".join(parts)
 			fl.add_theme_font_size_override("font_size", 13)
 			fl.add_theme_color_override("font_color", Color(0.65, 0.65, 0.65))
 			box.add_child(fl)
@@ -126,13 +126,13 @@ func _build_ui() -> void:
 	box.add_child(btn_row)
 
 	_review_btn = Button.new()
-	_review_btn.text = "复盘本局"
+	_review_btn.text = tr("复盘本局")
 	_review_btn.custom_minimum_size = Vector2(150, 44)
 	_review_btn.pressed.connect(_on_review_pressed)
 	btn_row.add_child(_review_btn)
 
 	var back_btn := Button.new()
-	back_btn.text = "返回主菜单"
+	back_btn.text = tr("返回主菜单")
 	back_btn.custom_minimum_size = Vector2(150, 44)
 	back_btn.pressed.connect(func():
 		NetworkManager.leave()
@@ -159,11 +159,11 @@ func _grid_row(grid: GridContainer, a: String, b: String, c: String, header: boo
 ## 复盘本局：从服务器拉取录像（防伪造），成功 → 打开复盘界面
 func _on_review_pressed() -> void:
 	_review_btn.disabled = true
-	_status_label.text = "正在从服务器获取录像…"
+	_status_label.text = tr("正在从服务器获取录像…")
 	ReplayApi.download(_base_url, str(_replay.get("game_id", "")), func(replay: Dictionary):
 		_review_btn.disabled = false
 		if replay.is_empty():
-			_status_label.text = "获取失败（服务器不可用或录像已过期）"
+			_status_label.text = tr("获取失败（服务器不可用或录像已过期）")
 			return
 		var review := ReviewScreen.new()
 		review.setup(replay, _viewer_idx, _named_players)
